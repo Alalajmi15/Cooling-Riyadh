@@ -220,7 +220,7 @@ Documents the data sources, workflow, assumptions, machine-learning approach, we
 ## Repository Structure
 
 ```text
-Final Project/
+Cooling-Riyadh/
 │
 ├── Data/
 │   ├── boundary/
@@ -241,7 +241,7 @@ Final Project/
 │   ├── Riyadh_500m_Clustering_and_Greening_Priority.gpkg
 │   └── Riyadh_500m_Clustering_and_Greening_Priority.csv
 │
-├── scripts/
+├── docs/                     # Published GitHub Pages website
 │
 ├── website/
 │   ├── assets/
