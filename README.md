@@ -213,14 +213,14 @@ Includes interactive maps of:
 
 Documents the data sources, workflow, assumptions, machine-learning approach, weighting framework, and main limitations.
 
-**Live Website:** GitHub Pages link will be added after deployment.
+**Live Website:** [Cooling Riyadh](https://alalajmi15.github.io/Cooling-Riyadh/)
 
 ---
 
 ## Repository Structure
 
 ```text
-Final Project/
+Cooling-Riyadh/
 │
 ├── Data/
 │   ├── boundary/
@@ -241,7 +241,7 @@ Final Project/
 │   ├── Riyadh_500m_Clustering_and_Greening_Priority.gpkg
 │   └── Riyadh_500m_Clustering_and_Greening_Priority.csv
 │
-├── scripts/
+├── docs/                     # Published GitHub Pages website
 │
 ├── website/
 │   ├── assets/
@@ -456,8 +456,8 @@ Areas of interest:
 - **Analysis:** Complete
 - **Interactive Maps:** Complete
 - **Web Visualization:** Complete
-- **Final Deployment:** In preparation
-- **Academic Presentation & Report:** In preparation
+- **Final Deployment:** Complete
+- **Academic Presentation & Report:** Complete
 
 ---
 
