@@ -76,6 +76,35 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -122,6 +151,10 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">AI &amp; Priority Areas</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./statistical-analysis.html"> 
+<span class="menu-text">Statistical Analysis</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link active" href="./methods.html" aria-current="page"> 
 <span class="menu-text">Methods &amp; Data</span></a>
   </li>  
@@ -144,7 +177,9 @@ ul.task-list li input[type="checkbox"] {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">
+Methods &amp; Data
+</h1></header>
 <style>
 
 .navbar {
@@ -296,529 +331,1487 @@ body.arabic-page .navbar-brand img {
 
 
 <style>
-.section-hero,
-.methods-section {
+
+.methods-page {
+  --green: #174D38;
+  --dark: #103A2B;
+  --gold: #C5A45A;
+  --ivory: #FAF7F0;
+  --sand: #EAE1CF;
+  --sage: #86A994;
+  --muted: #65766D;
+
   position: relative;
   left: 50%;
   transform: translateX(-50%);
   width: min(1200px, 92vw);
   box-sizing: border-box;
   margin: 0;
+  padding: 2rem 0 4rem;
+  color: #2B2B2B;
+}
+
+.methods-page * {
+  box-sizing: border-box;
+}
+
+.methods-hero {
+  background: var(--green);
+  color: var(--ivory);
+  padding: 3rem 2.5rem;
+  text-align: center;
+  border-radius: 12px;
+  border-bottom: 5px solid var(--gold);
+}
+
+.methods-hero h1 {
+  color: var(--ivory);
+  font-size: 3rem;
+  margin: 0 0 1rem;
+}
+
+.methods-hero h2 {
+  color: var(--gold);
+  font-size: 1.35rem;
+  border: none;
+}
+
+.methods-hero p {
+  max-width: 900px;
+  margin: 1rem auto 0;
+  line-height: 1.8;
+}
+
+.methods-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 25px 0;
+}
+
+.methods-kpi {
+  background: var(--ivory);
+  border-top: 4px solid var(--gold);
+  border-radius: 10px;
+  padding: 25px 15px;
   text-align: center;
 }
 
-.section-hero {
-  padding: 2.6rem 2rem 1.6rem 2rem;
+.methods-kpi strong {
+  display: block;
+  color: var(--green);
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.methods-kpi span {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .methods-section {
-  padding: 0.8rem 2rem 2.8rem 2rem;
+  background: #ffffff;
+  border: 1px solid var(--sand);
+  border-radius: 12px;
+  padding: 30px;
+  margin: 30px 0;
+  box-shadow: 0 5px 18px rgba(23,77,56,0.05);
 }
 
-.section-hero h1,
 .methods-section h2 {
-  width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-  text-align: center;
+  color: var(--green);
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 12px;
+  margin-top: 0;
+  margin-bottom: 20px;
 }
 
-.section-hero p,
-.methods-section > p {
-  max-width: 920px;
-  margin-left: auto;
-  margin-right: auto;
-  text-align: center;
+.methods-section h3 {
+  color: var(--green);
+  margin-top: 20px;
 }
 
-/* ---------------------------------------------------------
-   Data source cards
---------------------------------------------------------- */
+.methods-section p,
+.methods-section li {
+  line-height: 1.8;
+}
 
-.data-grid {
-  width: min(1050px, 92vw);
-  margin: 1.6rem auto 0 auto;
+.methods-section-number {
+  display: inline-block;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.methods-grid-two {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  gap: 20px;
+  margin: 24px 0;
 }
 
-.data-card {
-  background: #FAF7F0;
-  border: 1px solid #E3D6B8;
-  border-radius: 12px;
-  padding: 1.25rem 1.3rem;
-  text-align: left;
-  box-shadow: 0 5px 14px rgba(23, 77, 56, 0.06);
-}
-
-.data-card h3 {
-  margin-top: 0;
-  margin-bottom: 0.6rem;
-  color: #174D38;
-  font-size: 1.08rem;
-}
-
-.data-card p {
-  margin: 0;
-  line-height: 1.65;
-  color: #2B2B2B;
-}
-
-/* ---------------------------------------------------------
-   Workflow
---------------------------------------------------------- */
-
-.workflow {
-  width: min(1080px, 94vw);
-  margin: 2rem auto 0 auto;
-  display: grid;
-  grid-template-columns:
-    1fr auto
-    1fr auto
-    1fr auto
-    1fr auto
-    1fr auto
-    1fr;
-  align-items: center;
-  gap: 10px;
-}
-
-.workflow-step {
-  background: #FAF7F0;
-  border: 1px solid #D9C89F;
-  border-radius: 12px;
-  padding: 1rem 0.75rem;
-  min-height: 125px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  box-shadow: 0 5px 14px rgba(23, 77, 56, 0.06);
-}
-
-.workflow-number {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: #C5A45A;
-  margin-bottom: 0.35rem;
-}
-
-.workflow-title {
-  font-weight: 700;
-  color: #174D38;
-  margin-bottom: 0.35rem;
-  font-size: 0.98rem;
-}
-
-.workflow-text {
-  font-size: 0.82rem;
-  line-height: 1.4;
-  color: #65766D;
-}
-
-.workflow-arrow {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #C5A45A;
-}
-
-/* ---------------------------------------------------------
-   Priority weights
---------------------------------------------------------- */
-
-.weight-grid {
-  width: min(900px, 90vw);
-  margin: 1.5rem auto 0 auto;
+.methods-grid-four {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  gap: 16px;
+  margin: 24px 0;
 }
 
-.weight-card {
-  background: #FAF7F0;
-  border: 1px solid #E3D6B8;
-  border-radius: 12px;
-  padding: 1.15rem 0.85rem;
-  box-shadow: 0 5px 14px rgba(23, 77, 56, 0.06);
+.methods-card {
+  background: var(--ivory);
+  border: 1px solid var(--sand);
+  border-radius: 10px;
+  padding: 22px;
 }
 
-.weight-card .weight {
-  display: block;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #174D38;
-  margin-bottom: 0.4rem;
+.methods-card h3 {
+  margin-top: 0;
+  color: var(--green);
 }
 
-.weight-card .label {
-  display: block;
-  color: #2B2B2B;
-  line-height: 1.4;
+.methods-card p {
+  margin-bottom: 0;
 }
 
-/* Smaller supporting chart */
+.methods-source {
+  display: inline-block;
+  background: var(--sand);
+  color: var(--green);
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
 
-.chart-wrap {
-  width: min(700px, 72vw);
-  margin: 1.8rem auto 0 auto;
+.methods-map-card {
+  border: 1px solid var(--sand);
+  border-radius: 10px;
+  padding: 12px;
+  background: #ffffff;
   text-align: center;
 }
 
-.chart-wrap img {
+.methods-map-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.methods-map-card h3 {
+  font-size: 1rem;
+  margin: 12px 0 6px;
+}
+
+.methods-map-card p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.methods-note {
+  background: var(--ivory);
+  border-left: 5px solid var(--gold);
+  border-radius: 6px;
+  padding: 20px;
+  margin: 24px 0;
+  line-height: 1.8;
+}
+
+.methods-note p:last-child {
+  margin-bottom: 0;
+}
+
+.methods-formula {
+  background: var(--ivory);
+  border: 1px solid var(--sand);
+  border-radius: 8px;
+  padding: 25px;
+  margin: 20px 0;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.methods-flow {
+  max-width: 900px;
+  margin: 30px auto;
+  text-align: center;
+}
+
+.methods-node {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--green);
+  color: #ffffff;
+  padding: 22px;
+  border-radius: 8px;
+  border-bottom: 3px solid var(--gold);
+  line-height: 1.7;
+}
+
+.methods-node-light {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--sand);
+  color: var(--green);
+  padding: 20px;
+  border-radius: 8px;
+  line-height: 1.7;
+}
+
+.methods-node-gold {
+  background: var(--gold);
+  color: var(--dark);
+  padding: 20px;
+  border-radius: 8px;
+  line-height: 1.7;
+}
+
+.methods-node strong,
+.methods-node-light strong,
+.methods-node-gold strong {
+  display: block;
+  font-size: 1.05rem;
+  margin-bottom: 5px;
+}
+
+.methods-arrow {
+  color: var(--gold);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 8px;
+  text-align: center;
+}
+
+.methods-branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.methods-branches-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.methods-branch {
+  background: #ffffff;
+  border: 1px solid var(--sand);
+  padding: 15px;
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.methods-branch-label {
+  font-weight: 700;
+  color: var(--green);
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.methods-chart {
+  max-width: 900px;
+  margin: 25px auto;
+  text-align: center;
+}
+
+.methods-chart img {
   display: block;
   width: 100%;
   height: auto;
   margin: 0 auto;
-  border-radius: 12px;
-  box-shadow: 0 6px 18px rgba(23, 77, 56, 0.07);
-}
-
-/* ---------------------------------------------------------
-   Tool cards
---------------------------------------------------------- */
-
-.tools-grid {
-  width: min(1050px, 92vw);
-  margin: 1.6rem auto 0 auto;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-}
-
-.tool-card {
-  background: #FAF7F0;
-  border: 1px solid #E3D6B8;
-  border-radius: 12px;
-  padding: 1.25rem 1.3rem;
-  text-align: left;
-  box-shadow: 0 5px 14px rgba(23, 77, 56, 0.06);
-}
-
-.tool-card h3 {
-  margin-top: 0;
-  margin-bottom: 0.7rem;
-  color: #174D38;
-  font-size: 1.08rem;
-}
-
-.tool-card ul {
-  margin: 0;
-  padding-left: 1.2rem;
-}
-
-.tool-card li {
-  margin-bottom: 0.7rem;
-  line-height: 1.6;
-  color: #2B2B2B;
-}
-
-.tool-card li:last-child {
-  margin-bottom: 0;
-}
-
-/* ---------------------------------------------------------
-   Notes
---------------------------------------------------------- */
-
-.method-note {
-  max-width: 920px;
-  margin: 1.5rem auto 0 auto;
-  padding: 1rem 1.25rem;
-  background: #FAF7F0;
-  border-left: 4px solid #C5A45A;
-  border-radius: 8px;
-  text-align: left;
-  color: #2B2B2B;
-  line-height: 1.7;
-}
-
-.limitations-grid {
-  width: min(1000px, 92vw);
-  margin: 1.5rem auto 0 auto;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-
-.limitation-card {
-  background: #FAF7F0;
-  border: 1px solid #E3D6B8;
+  border: 1px solid var(--sand);
   border-radius: 10px;
-  padding: 1rem 1.1rem;
-  text-align: left;
 }
 
-.limitation-card strong {
-  color: #174D38;
+.methods-chart-caption {
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.88rem;
+  margin-top: 12px;
 }
 
-.limitation-card p {
-  margin: 0;
-  line-height: 1.6;
+.methods-page table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
 }
 
-/* ---------------------------------------------------------
-   Responsive
---------------------------------------------------------- */
-
-@media (max-width: 1000px) {
-  .workflow {
-    grid-template-columns: 1fr;
-  }
-
-  .workflow-arrow {
-    transform: rotate(90deg);
-  }
+.methods-page th {
+  background: var(--green);
+  color: white;
+  padding: 12px;
 }
 
-@media (max-width: 800px) {
-  .data-grid,
-  .tools-grid,
-  .limitations-grid {
-    grid-template-columns: 1fr;
-  }
+.methods-page td {
+  padding: 12px;
+  border-bottom: 1px solid var(--sand);
+}
 
-  .weight-grid {
+.methods-page tr:nth-child(even) {
+  background: var(--ivory);
+}
+
+.methods-weight {
+  background: var(--ivory);
+  border: 1px solid var(--sand);
+  border-top: 4px solid var(--gold);
+  border-radius: 8px;
+  padding: 20px 10px;
+  text-align: center;
+}
+
+.methods-weight strong {
+  display: block;
+  font-size: 2rem;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+
+.methods-weight span {
+  font-size: 0.9rem;
+}
+
+.methods-link {
+  display: inline-block;
+  background: var(--green);
+  color: #ffffff !important;
+  padding: 14px 24px;
+  border-radius: 7px;
+  text-decoration: none;
+  border-bottom: 3px solid var(--gold);
+  font-weight: 600;
+}
+
+.methods-link:hover {
+  background: var(--dark);
+  color: var(--ivory) !important;
+}
+
+.methods-footer {
+  background: var(--green);
+  color: var(--ivory);
+  text-align: center;
+  padding: 35px;
+  border-radius: 10px;
+  border-bottom: 5px solid var(--gold);
+}
+
+.methods-footer h2 {
+  color: var(--gold);
+  border: none;
+}
+
+.methods-footer p {
+  line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+
+  .methods-grid-four,
+  .methods-kpis {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .chart-wrap {
-    width: min(760px, 92vw);
+  .methods-branches-three {
+    grid-template-columns: 1fr;
+  }
+
+  .methods-hero h1 {
+    font-size: 2.4rem;
   }
 }
 
-@media (max-width: 480px) {
-  .weight-grid {
+@media (max-width: 650px) {
+
+  .methods-grid-two,
+  .methods-branches {
     grid-template-columns: 1fr;
   }
+
+  .methods-section {
+    padding: 18px;
+    overflow-x: auto;
+  }
+
+  .methods-hero {
+    padding: 30px 20px;
+  }
+
+  .methods-hero h1 {
+    font-size: 2rem;
+  }
+
+  .methods-kpi strong {
+    font-size: 1.5rem;
+  }
 }
+
 </style>
-<section id="methods-data" class="level1 section-hero">
-<h1>Methods &amp; Data</h1>
-<p>Cooling Riyadh integrates satellite imagery, population estimates, building footprints, and spatial machine learning within a common <strong>500 m analysis grid</strong>.</p>
-<p>The workflow preserves the spatial meaning of each dataset while allowing multiple urban indicators to be compared consistently across Riyadh.</p>
-</section>
-<section id="data-sources" class="level2 methods-section">
+<div class="methods-page">
+<div style="text-align:right; margin-bottom:18px;">
+<p><a href="methods-ar.html">العربية</a></p>
+</div>
+<div class="methods-hero">
+
+<h2 class="anchored">
+From Raw Data to Urban Planning Insights
+</h2>
+<p>
+Cooling Riyadh integrates satellite imagery, population estimates, building footprints, and spatial machine learning within a common 500 m analysis grid.
+</p>
+<p>
+The methodology combines geospatial data processing, unsupervised machine learning, weighted spatial screening, and statistical analysis to support the interpretation of urban heat and greening priorities.
+</p>
+</div>
+<div class="methods-kpis">
+<div class="methods-kpi">
+<p><strong>4</strong> <span>Primary Data Sources</span></p>
+</div>
+<div class="methods-kpi">
+<p><strong>500 m</strong> <span>Spatial Analysis Resolution</span></p>
+</div>
+<div class="methods-kpi">
+<p><strong>4,700</strong> <span>Valid Grid Cells</span></p>
+</div>
+<div class="methods-kpi">
+<p><strong>9</strong> <span>Additional Statistical Analyses</span></p>
+</div>
+</div>
+<div class="methods-section">
+<div class="methods-section-number">
+01 / DATA
+</div>
+<section id="data-sources" class="level2">
 <h2 class="anchored" data-anchor-id="data-sources">Data Sources</h2>
-<div class="data-grid">
-<section id="landsat-collection-2-level-2" class="level3 data-card">
-<h3 class="anchored" data-anchor-id="landsat-collection-2-level-2">Landsat Collection 2 Level-2</h3>
-<p>Used to derive <strong>land surface temperature (LST)</strong> and <strong>NDVI</strong>.</p>
-<p>Surface reflectance and surface temperature products were processed with cloud and cloud-shadow masking before the Riyadh mosaics were created.</p>
-</section>
-<section id="worldpop-2026" class="level3 data-card">
-<h3 class="anchored" data-anchor-id="worldpop-2026">WorldPop 2026</h3>
-<p>Used to estimate the spatial distribution of residents across Riyadh.</p>
-<p>Population values were summarized into the 500 m analysis grid to provide an estimated population for each cell.</p>
-</section>
-<section id="microsoft-building-footprints" class="level3 data-card">
-<h3 class="anchored" data-anchor-id="microsoft-building-footprints">Microsoft Building Footprints</h3>
-<p>Used to characterize the built environment.</p>
-<p>Building polygons were clipped to Riyadh and summarized using building count, total building footprint area, and building coverage percentage.</p>
-</section>
-<section id="riyadh-urban-boundary" class="level3 data-card">
-<h3 class="anchored" data-anchor-id="riyadh-urban-boundary">Riyadh Urban Boundary</h3>
-<p>The study area was defined using the Riyadh urban boundary extracted from the <strong>Copernicus Global Human Settlement Layer Urban Centre Database</strong>.</p>
-<p>This boundary was used consistently for clipping, raster processing, and final visualization.</p>
-</section>
+<p>Four primary datasets were used to characterize the thermal, environmental, demographic, and physical conditions of Riyadh.</p>
+<div class="methods-grid-two">
+<div class="methods-card">
+<p><span class="methods-source">REMOTE SENSING</span></p>
+<h3 class="anchored">
+Landsat Collection 2 Level-2
+</h3>
+<p>
+Used to derive land surface temperature (LST) and the Normalized Difference Vegetation Index (NDVI).
+</p>
+<p>
+<strong>Acquisition dates:</strong> August 25–26, 2026.<br> <strong>Mosaic resolution:</strong> 30 m.<br> <strong>Provider:</strong> USGS.
+</p>
+</div>
+<div class="methods-card">
+<p><span class="methods-source">POPULATION</span></p>
+<h3 class="anchored">
+WorldPop 2026
+</h3>
+<p>
+Used to estimate the spatial distribution of residents across Riyadh. Population values were summarized into the 500 m grid.
+</p>
+<p>
+<strong>Reference year:</strong> 2026.<br> <strong>Indicator:</strong> Estimated population count.<br> <strong>Provider:</strong> WorldPop.
+</p>
+</div>
+<div class="methods-card">
+<p><span class="methods-source">BUILT ENVIRONMENT</span></p>
+<h3 class="anchored">
+Microsoft Building Footprints
+</h3>
+<p>
+Building polygons were processed to calculate building count, total footprint area, and building coverage percentage.
+</p>
+<p>
+<strong>Data type:</strong> Vector polygons.<br> <strong>Indicator:</strong> Building coverage percentage.<br> <strong>Provider:</strong> Microsoft.
+</p>
+</div>
+<div class="methods-card">
+<p><span class="methods-source">STUDY AREA</span></p>
+<h3 class="anchored">
+GHS Urban Centre Database
+</h3>
+<p>
+The Riyadh urban boundary was extracted from the Copernicus Global Human Settlement Layer Urban Centre Database.
+</p>
+<p>
+<strong>Release:</strong> GHS-UCDB R2024A.<br> <strong>Purpose:</strong> Study area delineation.<br> <strong>Provider:</strong> European Commission JRC.
+</p>
+</div>
+</div>
+<section id="spatial-representation-of-the-four-analytical-indicators" class="level3">
+<h3 class="anchored" data-anchor-id="spatial-representation-of-the-four-analytical-indicators">Spatial representation of the four analytical indicators</h3>
+<div class="methods-grid-four">
+<div class="methods-map-card">
+<img src="assets/images/maps/Riyadh_LST_Map.png" alt="Land surface temperature across Riyadh">
+<h3 class="anchored">
+Surface Temperature
+</h3>
+<p>
+Thermal conditions
+</p>
+</div>
+<div class="methods-map-card">
+<img src="assets/images/maps/Riyadh_NDVI_Map.png" alt="Vegetation distribution across Riyadh">
+<h3 class="anchored">
+Vegetation
+</h3>
+<p>
+NDVI
+</p>
+</div>
+<div class="methods-map-card">
+<img src="assets/images/maps/Riyadh_Population_Exposure_Map.png" alt="Estimated population exposure across Riyadh">
+<h3 class="anchored">
+Population
+</h3>
+<p>
+Estimated residents
+</p>
+</div>
+<div class="methods-map-card">
+<img src="assets/images/maps/Riyadh_Building_Coverage_Map.png" alt="Building coverage across Riyadh">
+<h3 class="anchored">
+Building Coverage
+</h3>
+<p>
+Built environment
+</p>
+</div>
+</div>
+<div class="methods-note">
+<p>The urban boundary defines the spatial extent of the analysis. The remaining datasets provide the four indicators used in clustering and weighted priority scoring.</p>
 </div>
 </section>
-<section id="analysis-workflow" class="level2 methods-section">
-<h2 class="anchored" data-anchor-id="analysis-workflow">Analysis Workflow</h2>
-<div class="workflow">
-<div class="workflow-step">
-<div class="workflow-number">
-01
+</section>
 </div>
-<div class="workflow-title">
-Prepare Data
+<div class="methods-section">
+<div class="methods-section-number">
+02 / SPATIAL FRAMEWORK
 </div>
-<div class="workflow-text">
-<p>Clip, clean, and project the source datasets.</p>
+<section id="study-area-and-spatial-analysis-unit" class="level2">
+<h2 class="anchored" data-anchor-id="study-area-and-spatial-analysis-unit">Study Area and Spatial Analysis Unit</h2>
+<p>All spatial datasets were prepared within the Riyadh urban boundary using a common projected coordinate system and a regular spatial grid.</p>
+<div class="methods-grid-two">
+<div class="methods-card">
+<h3 class="anchored">
+Coordinate Reference System
+</h3>
+<p>
+<strong>UTM Zone 38N</strong><br> EPSG:32638
+</p>
+<p>
+A projected coordinate system in meters was used to support grid creation and area-based spatial calculations.
+</p>
 </div>
-</div>
-<div class="workflow-arrow">
-→
-</div>
-<div class="workflow-step">
-<div class="workflow-number">
-02
-</div>
-<div class="workflow-title">
-500 m Grid
-</div>
-<div class="workflow-text">
-<p>Create a common spatial unit across Riyadh.</p>
-</div>
-</div>
-<div class="workflow-arrow">
-→
-</div>
-<div class="workflow-step">
-<div class="workflow-number">
-03
-</div>
-<div class="workflow-title">
-Urban Indicators
-</div>
-<div class="workflow-text">
-<p>Calculate LST, NDVI, population, and building metrics.</p>
+<div class="methods-card">
+<h3 class="anchored">
+Spatial Analysis Grid
+</h3>
+<p>
+<strong>500 m × 500 m</strong><br> 4,700 valid analysis cells
+</p>
+<p>
+The common grid provides a consistent spatial unit for integrating raster and vector datasets.
+</p>
 </div>
 </div>
-<div class="workflow-arrow">
-→
+<div class="methods-flow">
+<div class="methods-node">
+<p><strong>Riyadh Urban Boundary</strong> GHS-UCDB R2024A</p>
 </div>
-<div class="workflow-step">
-<div class="workflow-number">
-04
+<div class="methods-arrow">
+↓
 </div>
-<div class="workflow-title">
-K-Means
+<div class="methods-node-light">
+<p><strong>Projected Spatial Framework</strong> UTM Zone 38N — EPSG:32638</p>
 </div>
-<div class="workflow-text">
-<p>Identify recurring urban profiles using unsupervised machine learning.</p>
+<div class="methods-arrow">
+↓
 </div>
+<div class="methods-node">
+<p><strong>500 m × 500 m Analysis Grid</strong> Common spatial units for raster and vector integration</p>
 </div>
-<div class="workflow-arrow">
-→
+<div class="methods-arrow">
+↓
 </div>
-<div class="workflow-step">
-<div class="workflow-number">
-05
-</div>
-<div class="workflow-title">
-Priority Score
-</div>
-<div class="workflow-text">
-<p>Combine normalized indicators into a spatial screening score.</p>
+<div class="methods-node-light">
+<p><strong>4,700 Valid Analysis Cells</strong> Integrated spatial dataset</p>
 </div>
 </div>
-<div class="workflow-arrow">
-→
+<div class="methods-note">
+<p>The nominal grid resolution is 500 m. Cells along the study area boundary may have smaller actual areas because of clipping.</p>
 </div>
-<div class="workflow-step">
-<div class="workflow-number">
-06
+</section>
 </div>
-<div class="workflow-title">
-AI-Assisted Interpretation
+<div class="methods-section">
+<div class="methods-section-number">
+03 / DATA PROCESSING
 </div>
-<div class="workflow-text">
-<p>Compare urban clusters with High and Very High priority areas.</p>
+<section id="geospatial-data-preparation" class="level2">
+<h2 class="anchored" data-anchor-id="geospatial-data-preparation">Geospatial Data Preparation</h2>
+<p>Each dataset was processed according to its original spatial structure before the indicators were integrated into the common analysis grid.</p>
+<div class="methods-flow">
+<div class="methods-node">
+<p><strong>Source Data Acquisition</strong> Landsat · WorldPop · Microsoft Building Footprints · GHS-UCDB</p>
 </div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node-light">
+<p><strong>Spatial Preparation</strong> Quality control · Coordinate system preparation · Study area clipping</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-branches-three">
+<div class="methods-branch">
+<div class="methods-branch-label">
+SATELLITE DATA
+</div>
+<div class="methods-node">
+<p>Cloud and shadow masking</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node-light">
+<p>LST and NDVI calculation</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node">
+<p>30 m mosaics and mean zonal statistics</p>
+</div>
+</div>
+<div class="methods-branch">
+<div class="methods-branch-label">
+POPULATION DATA
+</div>
+<div class="methods-node">
+<p>WorldPop population raster</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node-light">
+<p>Spatial alignment and clipping</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node">
+<p>Population zonal sum</p>
+</div>
+</div>
+<div class="methods-branch">
+<div class="methods-branch-label">
+BUILDING DATA
+</div>
+<div class="methods-node">
+<p>Building footprint polygons</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node-light">
+<p>Grid intersection</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node">
+<p>Building area and coverage percentage</p>
+</div>
+</div>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node">
+<p><strong>Integrated Spatial Dataset</strong> Mean LST · Mean NDVI · Population · Building Coverage</p>
+</div>
+</div>
+<section id="urban-indicator-definitions" class="level3">
+<h3 class="anchored" data-anchor-id="urban-indicator-definitions">Urban indicator definitions</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Indicator</th>
+<th>Spatial aggregation</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mean LST</td>
+<td>Mean of valid raster pixels</td>
+<td>Degrees Celsius</td>
+</tr>
+<tr class="even">
+<td>Mean NDVI</td>
+<td>Mean of valid raster pixels</td>
+<td>Dimensionless index</td>
+</tr>
+<tr class="odd">
+<td>Population</td>
+<td>Sum of estimated population</td>
+<td>Estimated persons</td>
+</tr>
+<tr class="even">
+<td>Building coverage</td>
+<td>Footprint area divided by cell area</td>
+<td>Percentage</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</div>
+<div class="methods-section">
+<div class="methods-section-number">
+04 / INDICATOR CALCULATION
+</div>
+<section id="environmental-and-urban-indicators" class="level2">
+<h2 class="anchored" data-anchor-id="environmental-and-urban-indicators">Environmental and Urban Indicators</h2>
+<section id="land-surface-temperature-lst" class="level3">
+<h3 class="anchored" data-anchor-id="land-surface-temperature-lst">Land Surface Temperature (LST)</h3>
+<p>The Landsat Collection 2 Level-2 surface temperature product was scaled and converted from Kelvin to degrees Celsius.</p>
+<div class="methods-formula">
+<p><span class="math display">\[
+LST_{^\circ C}
+=
+(DN_{ST} \times 0.00341802)
++149.0-273.15
+\]</span></p>
+</div>
+<p>The QA_PIXEL band was used to exclude clouds, cloud shadows, and invalid observations. Valid values from the two Landsat scenes were combined into a common mosaic.</p>
+<p>Mean LST was subsequently calculated for each analysis cell using zonal statistics.</p>
+</section>
+<section id="normalized-difference-vegetation-index-ndvi" class="level3">
+<h3 class="anchored" data-anchor-id="normalized-difference-vegetation-index-ndvi">Normalized Difference Vegetation Index (NDVI)</h3>
+<p>NDVI was calculated using the scaled near-infrared and red surface reflectance bands.</p>
+<div class="methods-formula">
+<p><span class="math display">\[
+NDVI =
+\frac{NIR-Red}{NIR+Red}
+\]</span></p>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Spectral band</th>
+<th>Landsat band</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Red</td>
+<td>Band 4</td>
+</tr>
+<tr class="even">
+<td>Near-infrared</td>
+<td>Band 5</td>
+</tr>
+<tr class="odd">
+<td>Surface temperature</td>
+<td>Band 10</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="population-exposure" class="level3">
+<h3 class="anchored" data-anchor-id="population-exposure">Population Exposure</h3>
+<p>WorldPop population values were summarized within each spatial analysis cell.</p>
+<div class="methods-formula">
+<p><span class="math display">\[
+Population_i=\sum_{p \in i}Population_p
+\]</span></p>
+</div>
+<p>The population indicator represents estimated population count, not population density or directly observed heat exposure.</p>
+</section>
+<section id="building-coverage" class="level3">
+<h3 class="anchored" data-anchor-id="building-coverage">Building Coverage</h3>
+<p>Building footprint polygons were intersected with the analysis grid to calculate the footprint area within each cell.</p>
+<div class="methods-formula">
+<p><span class="math display">\[
+BuildingCoverage_i =
+\frac{BuildingFootprintArea_i}{GridCellArea_i}
+\times 100
+\]</span></p>
+</div>
+<p>Building coverage represents the percentage of the spatial unit covered by mapped building footprints.</p>
+<div class="methods-note">
+<p>The indicators describe complementary characteristics of the urban environment. They do not directly measure human thermal comfort, building height, or individual tree canopy.</p>
+</div>
+</section>
+</section>
+</div>
+<div class="methods-section">
+<div class="methods-section-number">
+05 / RESEARCH METHODOLOGY
+</div>
+<section id="overall-research-workflow" class="level2">
+<h2 class="anchored" data-anchor-id="overall-research-workflow">Overall Research Workflow</h2>
+<p>The project uses two separate analytical methods:</p>
+<ul>
+<li>K-Means clustering to identify recurring urban profiles.</li>
+<li>Weighted scoring to identify relative greening priority levels.</li>
+</ul>
+<p>Both methods use the same four spatial indicators. Their outputs are compared to support interpretation.</p>
+<div class="methods-flow">
+<div class="methods-node">
+<p><strong>Data Preparation</strong> 500 m analysis grid · 4,700 valid spatial cells</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node-light">
+<p><strong>Four Urban Indicators</strong> Mean LST · Mean NDVI · Population · Building Coverage</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-branches">
+<div class="methods-branch">
+<div class="methods-branch-label">
+PATH A — MACHINE LEARNING
+</div>
+<div class="methods-node">
+<p><strong>StandardScaler</strong> Standardize the four indicators</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node">
+<p><strong>K-Means Clustering</strong> Unsupervised machine learning</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node-light">
+<p><strong>Five Urban Profiles</strong> Interpret recurring urban characteristics</p>
+</div>
+</div>
+<div class="methods-branch">
+<div class="methods-branch-label">
+PATH B — WEIGHTED SCORING
+</div>
+<div class="methods-node-gold">
+<p><strong>MinMaxScaler</strong> Normalize indicators to 0–1</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node-gold">
+<p><strong>Weighted Priority Score</strong> Reverse NDVI and apply selected weights</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node-light">
+<p><strong>Five Relative Priority Classes</strong> Quantile classification</p>
+</div>
+</div>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node">
+<p><strong>Cluster and Priority Comparison</strong> AI-assisted interpretation of greening priority</p>
+</div>
+</div>
+<div class="methods-note">
+<p>K-Means does not calculate the priority score, and the weighted priority score does not determine the clusters.</p>
+<p>The methods are separate but use shared input indicators. Agreement between their results supports interpretation rather than independent validation.</p>
+</div>
+</section>
+</div>
+<div class="methods-section">
+<div class="methods-section-number">
+06 / MACHINE LEARNING
+</div>
+<section id="k-means-clustering" class="level2">
+<h2 class="anchored" data-anchor-id="k-means-clustering">K-Means Clustering</h2>
+<p>K-Means clustering was applied to the four standardized urban indicators to identify grid cells with similar characteristics.</p>
+<section id="feature-standardization" class="level3">
+<h3 class="anchored" data-anchor-id="feature-standardization">Feature standardization</h3>
+<div class="methods-formula">
+<p><span class="math display">\[
+z=\frac{x-\mu}{\sigma}
+\]</span></p>
+</div>
+<p>StandardScaler was used because the four indicators have different units and numerical ranges.</p>
+</section>
+<section id="machine-learning-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="machine-learning-workflow">Machine learning workflow</h3>
+<div class="methods-flow">
+<div class="methods-grid-four">
+<div class="methods-node-light">
+<p>Mean LST</p>
+</div>
+<div class="methods-node-light">
+<p>Mean NDVI</p>
+</div>
+<div class="methods-node-light">
+<p>Population</p>
+</div>
+<div class="methods-node-light">
+<p>Building Coverage</p>
+</div>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node">
+<p><strong>StandardScaler</strong> Comparable feature scales</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node-light">
+<p><strong>Cluster Evaluation</strong> Elbow Method and Silhouette Score</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node">
+<p><strong>K-Means Clustering</strong> 5 clusters · random_state = 42 · n_init = 20</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node-light">
+<p><strong>Urban Profile Interpretation</strong> Compare the average characteristics of each cluster</p>
 </div>
 </div>
 </section>
-<section id="priority-score" class="level2 methods-section">
-<h2 class="anchored" data-anchor-id="priority-score">Priority Score</h2>
-<p>The final greening priority score combines four normalized indicators.</p>
-<div class="weight-grid">
-<div class="weight-card">
-<p><span class="weight">35%</span> <span class="label">Land Surface Temperature</span></p>
-</div>
-<div class="weight-card">
-<p><span class="weight">30%</span> <span class="label">Low Vegetation</span></p>
-</div>
-<div class="weight-card">
-<p><span class="weight">25%</span> <span class="label">Population Exposure</span></p>
-</div>
-<div class="weight-card">
-<p><span class="weight">10%</span> <span class="label">Building Coverage</span></p>
+<section id="selecting-the-number-of-clusters" class="level3">
+<h3 class="anchored" data-anchor-id="selecting-the-number-of-clusters">Selecting the number of clusters</h3>
+<div class="methods-chart">
+<img src="assets/statistical/02_cluster_evaluation.png" alt="Elbow method and silhouette score for K-Means cluster evaluation">
+<div class="methods-chart-caption">
+<p>Cluster evaluation for K values ranging from 2 to 8.</p>
 </div>
 </div>
-<div class="chart-wrap">
-<p><img src="assets/images/maps/Riyadh_Priority_Weights_Chart.png" class="img-fluid"></p>
+<p>The original analysis retained five urban profiles based on the inertia pattern and interpretability.</p>
+<p>The additional silhouette analysis showed that four clusters achieved a score of 0.3665, while five clusters achieved a similar score of 0.3642.</p>
+<p>The five-cluster solution was retained to preserve additional urban profile detail without substantially reducing the silhouette score.</p>
+</section>
+<section id="final-urban-profiles" class="level3">
+<h3 class="anchored" data-anchor-id="final-urban-profiles">Final urban profiles</h3>
+<div class="methods-grid-two">
+<div class="methods-map-card">
+<img src="assets/images/maps/Riyadh_AI_Clusters_Map.png" alt="Five K-Means urban profiles across Riyadh">
+<h3 class="anchored">
+Spatial Distribution of Urban Profiles
+</h3>
 </div>
-<div class="method-note">
-<p>These weights are <strong>analyst-defined</strong> and reflect the project’s research question. They are not statistically estimated model coefficients and should be interpreted as a transparent spatial screening framework.</p>
+<div class="methods-card">
+<h3 class="anchored">
+Five Urban Profiles
+</h3>
+<ul>
+<li>
+Hot Dense Built-Up
+</li>
+<li>
+Dense Populated Urban
+</li>
+<li>
+Hot Low-Density Peripheral
+</li>
+<li>
+Greener Cooler Areas
+</li>
+<li>
+Cooler Lower-Density
+</li>
+</ul>
+<p>
+The clusters represent recurring combinations of the four urban indicators rather than predefined administrative or land-use classifications.
+</p>
+</div>
 </div>
 </section>
-<section id="machine-learning-ai" class="level2 methods-section">
-<h2 class="anchored" data-anchor-id="machine-learning-ai">Machine Learning &amp; AI</h2>
-<p>K-Means clustering was applied to four standardized variables:</p>
-<p><strong>Land Surface Temperature · NDVI · Population · Building Coverage</strong></p>
-<p>The algorithm grouped spatial cells according to similarity without using predefined labels.</p>
-<p>The resulting urban profiles were then compared with High and Very High greening-priority cells to create the <strong>AI-assisted priority interpretation</strong>.</p>
-<div class="method-note">
-<p>The machine-learning analysis supports interpretation of recurring urban conditions. It does <strong>not</strong> generate or replace the weighted greening priority score.</p>
+</section>
+</div>
+<div class="methods-section">
+<div class="methods-section-number">
+07 / PRIORITY SCORING
+</div>
+<section id="weighted-greening-priority" class="level2">
+<h2 class="anchored" data-anchor-id="weighted-greening-priority">Weighted Greening Priority</h2>
+<p>A separate weighted priority score was developed using the same four spatial indicators.</p>
+<section id="indicator-normalization" class="level3">
+<h3 class="anchored" data-anchor-id="indicator-normalization">Indicator normalization</h3>
+<div class="methods-formula">
+<p><span class="math display">\[
+X_{norm}=
+\frac{X-X_{min}}{X_{max}-X_{min}}
+\]</span></p>
+<p><span class="math display">\[
+LowVegetation=1-NDVI_{norm}
+\]</span></p>
+</div>
+<p>MinMaxScaler was used to normalize the indicators to a range between zero and one. The normalized NDVI was reversed so that lower vegetation corresponds to higher priority.</p>
+</section>
+<section id="priority-weights" class="level3">
+<h3 class="anchored" data-anchor-id="priority-weights">Priority weights</h3>
+<div class="methods-grid-four">
+<div class="methods-weight">
+<p><strong>35%</strong> <span>Land Surface Temperature</span></p>
+</div>
+<div class="methods-weight">
+<p><strong>30%</strong> <span>Low Vegetation</span></p>
+</div>
+<div class="methods-weight">
+<p><strong>25%</strong> <span>Population Exposure</span></p>
+</div>
+<div class="methods-weight">
+<p><strong>10%</strong> <span>Building Coverage</span></p>
+</div>
+</div>
+<div class="methods-chart">
+<img src="assets/images/maps/Riyadh_Priority_Weights_Chart.png" alt="Assigned weights for the four greening priority indicators">
+<div class="methods-chart-caption">
+<p>Researcher-selected weights used in the original priority model.</p>
+</div>
 </div>
 </section>
-<section id="tools-used" class="level2 methods-section">
+<section id="weighted-priority-equation" class="level3">
+<h3 class="anchored" data-anchor-id="weighted-priority-equation">Weighted priority equation</h3>
+<div class="methods-formula">
+<p><span class="math display">\[
+P_i =
+0.35L_i+
+0.30V_i+
+0.25N_i+
+0.10B_i
+\]</span></p>
+</div>
+<p>Where:</p>
+<ul>
+<li><span class="math inline">\(L_i\)</span> is normalized land surface temperature.</li>
+<li><span class="math inline">\(V_i\)</span> is reversed normalized NDVI.</li>
+<li><span class="math inline">\(N_i\)</span> is normalized population count.</li>
+<li><span class="math inline">\(B_i\)</span> is normalized building coverage.</li>
+</ul>
+</section>
+<section id="priority-calculation-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="priority-calculation-workflow">Priority calculation workflow</h3>
+<div class="methods-flow">
+<div class="methods-node">
+<p><strong>Four Urban Indicators</strong> Original grid-level variables</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node-light">
+<p><strong>MinMaxScaler</strong> Normalize all indicators to 0–1</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node-light">
+<p><strong>Reverse NDVI</strong> Higher values represent lower vegetation</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node-gold">
+<p><strong>Apply Researcher-Selected Weights</strong> 35% · 30% · 25% · 10%</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node">
+<p><strong>Weighted Priority Score</strong> Calculate the combined score for each grid cell</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node-light">
+<p><strong>Quantile Classification</strong> Very Low · Low · Moderate · High · Very High</p>
+</div>
+</div>
+</section>
+<section id="spatial-priority-classification" class="level3">
+<h3 class="anchored" data-anchor-id="spatial-priority-classification">Spatial priority classification</h3>
+<div class="methods-grid-two">
+<div class="methods-map-card">
+<p><img src="assets/images/maps/Riyadh_Greening_Priority_Map.png" alt="Spatial greening priority classification across Riyadh"></p>
+<h3 class="anchored">
+Greening Priority Map
+</h3>
+</div>
+<div class="methods-card">
+<h3 class="anchored">
+Relative Priority Levels
+</h3>
+<p>
+The weighted scores were classified into five relative priority levels using quantile classification.
+</p>
+<p style="font-size:2.5rem;font-weight:700;color:#174D38;">
+1,880
+</p>
+<p>
+Grid cells classified as High or Very High priority. These represent 40% of the original analysis cells by design.
+</p>
+<p>
+The classes describe relative priority within the Riyadh study area, rather than fixed scientific intervention thresholds.
+</p>
+</div>
+</div>
+<div class="methods-note">
+<p>The weights are researcher-selected and were not learned by a machine learning model.</p>
+<p>The priority index is a transparent spatial screening framework, not an optimized tree-planting or intervention model.</p>
+</div>
+</section>
+</section>
+</div>
+<div class="methods-section">
+<div class="methods-section-number">
+08 / STATISTICAL RESEARCH EXTENSION
+</div>
+<section id="statistical-and-spatial-analysis-framework" class="level2">
+<h2 class="anchored" data-anchor-id="statistical-and-spatial-analysis-framework">Statistical and Spatial Analysis Framework</h2>
+<p>Additional statistical analyses were conducted to examine relationships between the indicators, evaluate spatial dependence, and assess the robustness of the original greening priority results.</p>
+<p>These analyses extend the original methodology without replacing the saved clusters or priority classifications.</p>
+<div class="methods-flow">
+<div class="methods-node">
+<p><strong>Original 500 m Spatial Dataset</strong> 4,700 cells · Four urban indicators</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-branches-three">
+<div class="methods-branch">
+<div class="methods-branch-label">
+EXPLORATORY ANALYSIS
+</div>
+<div class="methods-node">
+<p>01 — Correlation Analysis</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node-light">
+<p>02 — Cluster Evaluation</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node">
+<p>03 — Global Moran’s I</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node-light">
+<p>04 — Local Spatial Autocorrelation</p>
+</div>
+</div>
+<div class="methods-branch">
+<div class="methods-branch-label">
+STATISTICAL MODELING
+</div>
+<div class="methods-node">
+<p>05 — OLS Regression</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node-light">
+<p>06 — Spatial Regression</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node">
+<p>07 — Geographically Weighted Regression</p>
+</div>
+</div>
+<div class="methods-branch">
+<div class="methods-branch-label">
+ROBUSTNESS ASSESSMENT
+</div>
+<div class="methods-node">
+<p>08 — Weight Sensitivity Analysis</p>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node-light">
+<p>09 — Spatial Scale Assessment (MAUP)</p>
+</div>
+</div>
+</div>
+<div class="methods-arrow">
+↓
+</div>
+<div class="methods-node">
+<p><strong>Integrated Statistical Interpretation</strong> Spatial relationships · Model diagnostics · Priority stability</p>
+</div>
+</div>
+<div class="methods-grid-two">
+<div class="methods-map-card">
+<p><img src="assets/statistical/03_global_morans_i.png" alt="Global spatial autocorrelation results for four urban indicators"></p>
+<h3 class="anchored">
+Spatial Dependence
+</h3>
+<p>
+Global Moran’s I
+</p>
+</div>
+<div class="methods-map-card">
+<p><img src="assets/statistical/08_sensitivity_comparison.png" alt="Comparison of greening priority sensitivity scenarios"></p>
+<h3 class="anchored">
+Priority Robustness
+</h3>
+<p>
+Weight sensitivity assessment
+</p>
+</div>
+</div>
+<div class="methods-note">
+<p>The additional statistical analyses provide exploratory evidence about spatial relationships and model performance. They do not establish causal effects or independent predictive validation.</p>
+<p>Detailed methods, figures, numerical results, and interpretations are available in the Statistical Analysis section.</p>
+</div>
+<div style="text-align:center;margin:28px 0;">
+<p><a class="methods-link" href="statistical-analysis.html"> Explore Statistical &amp; Spatial Analysis → </a></p>
+</div>
+</section>
+</div>
+<div class="methods-section">
+<div class="methods-section-number">
+09 / SOFTWARE &amp; TECHNOLOGY
+</div>
+<section id="tools-used" class="level2">
 <h2 class="anchored" data-anchor-id="tools-used">Tools Used</h2>
-<p>The project was completed using a combination of geospatial analysis, data science, visualization, and web-development tools.</p>
-<div class="tools-grid">
-<section id="geospatial-analysis" class="level3 tool-card">
-<h3 class="anchored" data-anchor-id="geospatial-analysis">Geospatial Analysis</h3>
+<p>The project was completed using geospatial analysis, statistical modeling, machine learning, visualization, and web-development tools.</p>
+<div class="methods-grid-two">
+<div class="methods-card">
+<h3 class="anchored">
+Geospatial Analysis
+</h3>
 <ul>
-<li><strong>Python</strong> — primary programming language for the geospatial data science workflow.</li>
-<li><strong>GeoPandas</strong> — vector data processing, including the Riyadh boundary, 500 m grid, building footprints, and spatial operations.</li>
-<li><strong>Rasterio</strong> — raster processing for Landsat, NDVI, Land Surface Temperature, and WorldPop data.</li>
-<li><strong>QGIS</strong> — spatial data inspection, coordinate-system checks, layer visualization, and quality control of intermediate and final spatial outputs.</li>
+<li>
+<strong>Python</strong> — primary programming language.
+</li>
+<li>
+<strong>GeoPandas</strong> — spatial vector operations and data integration.
+</li>
+<li>
+<strong>Rasterio</strong> — raster preparation and processing.
+</li>
+<li>
+<strong>Rasterstats</strong> — grid-level zonal statistics.
+</li>
+<li>
+<strong>QGIS</strong> — spatial inspection and quality control.
+</li>
 </ul>
-</section>
-<section id="data-analysis-machine-learning" class="level3 tool-card">
-<h3 class="anchored" data-anchor-id="data-analysis-machine-learning">Data Analysis &amp; Machine Learning</h3>
+</div>
+<div class="methods-card">
+<h3 class="anchored">
+Data Science &amp; Machine Learning
+</h3>
 <ul>
-<li><strong>Pandas</strong> — tabular data preparation, integration, summary statistics, and CSV outputs.</li>
-<li><strong>NumPy</strong> — numerical calculations and array operations used throughout the analysis.</li>
-<li><strong>Scikit-learn</strong> — StandardScaler and K-Means clustering for identifying recurring urban profiles.</li>
+<li>
+<strong>Pandas</strong> — tabular data processing and integration.
+</li>
+<li>
+<strong>NumPy</strong> — numerical calculations.
+</li>
+<li>
+<strong>Scikit-learn</strong> — feature scaling, clustering, and model evaluation.
+</li>
 </ul>
-</section>
-<section id="visualization" class="level3 tool-card">
-<h3 class="anchored" data-anchor-id="visualization">Visualization</h3>
+</div>
+<div class="methods-card">
+<h3 class="anchored">
+Statistical &amp; Spatial Modeling
+</h3>
 <ul>
-<li><strong>Matplotlib</strong> — static analytical figures and maps used throughout the notebooks.</li>
-<li><strong>Folium</strong> — interactive web maps for LST, NDVI, building coverage, population, clusters, and greening priority.</li>
+<li>
+<strong>SciPy</strong> — statistical analysis and correlations.
+</li>
+<li>
+<strong>Statsmodels</strong> — OLS regression and diagnostics.
+</li>
+<li>
+<strong>libpysal</strong> — spatial weights.
+</li>
+<li>
+<strong>esda</strong> — spatial autocorrelation.
+</li>
+<li>
+<strong>spreg</strong> — spatial regression.
+</li>
+<li>
+<strong>mgwr</strong> — geographically weighted regression.
+</li>
 </ul>
-</section>
-<section id="development-workflow" class="level3 tool-card">
-<h3 class="anchored" data-anchor-id="development-workflow">Development &amp; Workflow</h3>
+</div>
+<div class="methods-card">
+<h3 class="anchored">
+Visualization &amp; Development
+</h3>
 <ul>
-<li><strong>Jupyter Notebook</strong> — organization and execution of the main analytical workflow.</li>
-<li><strong>Quarto</strong> — construction and rendering of the bilingual project website.</li>
-<li><strong>GitHub / GitHub Desktop</strong> — version control, repository management, project documentation, and GitHub Pages deployment.</li>
+<li>
+<strong>Matplotlib</strong> — static maps and analytical figures.
+</li>
+<li>
+<strong>Folium</strong> — interactive web maps.
+</li>
+<li>
+<strong>Jupyter Notebook</strong> — analytical workflow.
+</li>
+<li>
+<strong>Quarto</strong> — bilingual website development.
+</li>
+<li>
+<strong>GitHub and GitHub Desktop</strong> — version control and deployment.
+</li>
 </ul>
-</section>
+</div>
 </div>
 </section>
-<section id="important-limitations" class="level2 methods-section">
+</div>
+<div class="methods-section">
+<div class="methods-section-number">
+10 / RESEARCH LIMITATIONS
+</div>
+<section id="important-limitations" class="level2">
 <h2 class="anchored" data-anchor-id="important-limitations">Important Limitations</h2>
-<div class="limitations-grid">
-<div class="limitation-card">
+<div class="methods-grid-two">
+<div class="methods-card">
+<h3 class="anchored">
+Land Surface Temperature
+</h3>
 <p>
-<strong>Land Surface Temperature</strong><br> LST represents satellite-derived surface temperature rather than direct air temperature.
+LST represents satellite-derived surface temperature rather than direct air temperature or human thermal comfort.
 </p>
 </div>
-<div class="limitation-card">
+<div class="methods-card">
+<h3 class="anchored">
+Temporal Coverage
+</h3>
 <p>
-<strong>Vegetation</strong><br> NDVI indicates vegetation presence but does not distinguish individual trees from grass, shrubs, or other vegetation.
+The Landsat observations represent two selected summer dates rather than year-round thermal conditions.
 </p>
 </div>
-<div class="limitation-card">
+<div class="methods-card">
+<h3 class="anchored">
+Vegetation
+</h3>
 <p>
-<strong>Population</strong><br> WorldPop provides modeled population estimates rather than direct census counts for every grid cell.
+NDVI indicates vegetation presence but does not distinguish individual trees from grass, shrubs, or other vegetation types.
 </p>
 </div>
-<div class="limitation-card">
+<div class="methods-card">
+<h3 class="anchored">
+Population
+</h3>
 <p>
-<strong>Buildings</strong><br> Building footprints describe mapped building geometry but do not directly represent height, occupancy, material, or land use.
+WorldPop provides modeled population estimates rather than direct census counts for each analysis cell.
 </p>
 </div>
-<div class="limitation-card">
+<div class="methods-card">
+<h3 class="anchored">
+Building Footprints
+</h3>
 <p>
-<strong>Priority Weights</strong><br> The weighting scheme reflects the analytical objectives of this project and is not statistically optimized.
+Building footprints do not directly represent building height, occupancy, construction materials, or land use.
 </p>
 </div>
-<div class="limitation-card">
+<div class="methods-card">
+<h3 class="anchored">
+Priority Weights
+</h3>
 <p>
-<strong>Intervention Readiness</strong><br> Priority areas identify locations for further assessment rather than direct planting recommendations.
+The weighting scheme reflects the research objectives. The weights were not statistically optimized.
+</p>
+</div>
+<div class="methods-card">
+<h3 class="anchored">
+Statistical Inference
+</h3>
+<p>
+The statistical analyses describe associations rather than causal effects. Local significance results and fitted model performance require cautious interpretation.
+</p>
+</div>
+<div class="methods-card">
+<h3 class="anchored">
+Spatial Scale
+</h3>
+<p>
+The MAUP analysis assesses selected spatial resolutions. Alternative grid origins and zoning configurations were not evaluated.
 </p>
 </div>
 </div>
-<div class="method-note">
-<p>Local land ownership, utilities, road geometry, water availability, existing projects, and planning constraints should be assessed before implementing any greening intervention.</p>
+<div class="methods-note">
+<p>Priority areas identify locations for further assessment rather than direct planting recommendations.</p>
+<p>Land ownership, irrigation availability, utilities, road design, existing projects, and local planning constraints should be evaluated before implementing any greening intervention.</p>
 </div>
 </section>
+</div>
+<div class="methods-section">
+<div class="methods-section-number">
+11 / REFERENCES
+</div>
+<section id="references-and-data-sources" class="level2">
+<h2 class="anchored" data-anchor-id="references-and-data-sources">References and Data Sources</h2>
+<section id="primary-data" class="level3">
+<h3 class="anchored" data-anchor-id="primary-data">Primary data</h3>
+<ul>
+<li><a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products">USGS — Landsat Collection 2 Level-2 Science Products</a></li>
+<li><a href="https://hub.worldpop.org/">WorldPop — Population Data</a></li>
+<li><a href="https://github.com/microsoft/GlobalMLBuildingFootprints">Microsoft — Global ML Building Footprints</a></li>
+<li><a href="https://human-settlement.emergency.copernicus.eu/ghs_ucdb_2024.php">European Commission JRC — GHS Urban Centre Database R2024A</a></li>
+</ul>
+</section>
+<section id="technical-documentation" class="level3">
+<h3 class="anchored" data-anchor-id="technical-documentation">Technical documentation</h3>
+<ul>
+<li><a href="https://geopandas.org/">GeoPandas</a></li>
+<li><a href="https://rasterio.readthedocs.io/">Rasterio</a></li>
+<li><a href="https://scikit-learn.org/">Scikit-learn</a></li>
+<li><a href="https://www.statsmodels.org/">Statsmodels</a></li>
+<li><a href="https://pysal.org/">PySAL</a></li>
+<li><a href="https://python-visualization.github.io/folium/">Folium</a></li>
+<li><a href="https://quarto.org/">Quarto</a></li>
+</ul>
+</section>
+<section id="academic-resources" class="level3">
+<h3 class="anchored" data-anchor-id="academic-resources">Academic resources</h3>
+<p>MUSA 5500 — Geospatial Data Science in Python.</p>
+<p>Instructor: Dr.&nbsp;Xiaojiang Li.</p>
+<p>University of Pennsylvania — Fall 2026.</p>
+</section>
+<section id="project-repository" class="level3">
+<h3 class="anchored" data-anchor-id="project-repository">Project repository</h3>
+<div style="text-align:center;margin:25px 0;">
+<p><a class="methods-link" href="https://github.com/Alalajmi15/Cooling-Riyadh"> View Project Repository → </a></p>
+</div>
+</section>
+</section>
+</div>
+<div class="methods-footer">
+<h2 class="anchored">
+Cooling Riyadh
+</h2>
+<p>
+From Spatial Data to Informed Urban Planning
+</p>
+<p>
+Alhaylam Fahad Alajmi<br> Master of Urban Spatial Analytics<br> University of Pennsylvania | 2026
+</p>
+</div>
+</div>
 
 
 
@@ -1235,9 +2228,39 @@ document.addEventListener("DOMContentLoaded", function () {
     path.endsWith("vegetation-buildings-ar.html") ||
     path.endsWith("population-ar.html") ||
     path.endsWith("priority-ar.html") ||
+    path.endsWith("statistical-analysis-ar.html") ||
     path.endsWith("methods-ar.html");
 
-  if (!isArabic) return;
+  /* English statistical page language switch */
+
+  if (!isArabic) {
+
+    if (path.endsWith("statistical-analysis.html")) {
+
+      const englishLinks =
+        document.querySelectorAll(".navbar a.nav-link");
+
+      englishLinks.forEach(function(link) {
+
+        const href = link.getAttribute("href") || "";
+        const currentText = link.textContent.trim();
+
+        if (
+          currentText === "العربية" ||
+          href.includes("index-ar")
+        ) {
+          link.setAttribute(
+            "href",
+            "statistical-analysis-ar.html"
+          );
+        }
+
+      });
+
+    }
+
+    return;
+  }
 
   document.body.classList.add("arabic-page");
   document.documentElement.setAttribute("lang", "ar");
@@ -1320,6 +2343,21 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     else if (
+      currentText === "Statistical Analysis" ||
+      href.includes("statistical-analysis")
+    ) {
+      link.textContent = "التحليل الإحصائي والمكاني";
+      link.setAttribute(
+        "href",
+        "statistical-analysis-ar.html"
+      );
+
+      if (path.endsWith("statistical-analysis-ar.html")) {
+        link.classList.add("active");
+      }
+    }
+
+    else if (
       currentText === "Methods & Data" ||
       href.includes("methods")
     ) {
@@ -1351,6 +2389,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
       else if (path.endsWith("priority-ar.html")) {
         link.setAttribute("href", "priority.html");
+      }
+
+      else if (path.endsWith("statistical-analysis-ar.html")) {
+        link.setAttribute(
+          "href",
+          "statistical-analysis.html"
+        );
       }
 
       else if (path.endsWith("methods-ar.html")) {

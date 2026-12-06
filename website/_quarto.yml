@@ -23,6 +23,8 @@ website:
         text: Population Exposure
       - href: priority.qmd
         text: AI & Priority Areas
+      - href: statistical-analysis.qmd
+        text: Statistical Analysis
       - href: methods.qmd
         text: Methods & Data
 
@@ -201,9 +203,39 @@ format:
               path.endsWith("vegetation-buildings-ar.html") ||
               path.endsWith("population-ar.html") ||
               path.endsWith("priority-ar.html") ||
+              path.endsWith("statistical-analysis-ar.html") ||
               path.endsWith("methods-ar.html");
 
-            if (!isArabic) return;
+            /* English statistical page language switch */
+
+            if (!isArabic) {
+
+              if (path.endsWith("statistical-analysis.html")) {
+
+                const englishLinks =
+                  document.querySelectorAll(".navbar a.nav-link");
+
+                englishLinks.forEach(function(link) {
+
+                  const href = link.getAttribute("href") || "";
+                  const currentText = link.textContent.trim();
+
+                  if (
+                    currentText === "العربية" ||
+                    href.includes("index-ar")
+                  ) {
+                    link.setAttribute(
+                      "href",
+                      "statistical-analysis-ar.html"
+                    );
+                  }
+
+                });
+
+              }
+
+              return;
+            }
 
             document.body.classList.add("arabic-page");
             document.documentElement.setAttribute("lang", "ar");
@@ -286,6 +318,21 @@ format:
               }
 
               else if (
+                currentText === "Statistical Analysis" ||
+                href.includes("statistical-analysis")
+              ) {
+                link.textContent = "التحليل الإحصائي والمكاني";
+                link.setAttribute(
+                  "href",
+                  "statistical-analysis-ar.html"
+                );
+
+                if (path.endsWith("statistical-analysis-ar.html")) {
+                  link.classList.add("active");
+                }
+              }
+
+              else if (
                 currentText === "Methods & Data" ||
                 href.includes("methods")
               ) {
@@ -317,6 +364,13 @@ format:
 
                 else if (path.endsWith("priority-ar.html")) {
                   link.setAttribute("href", "priority.html");
+                }
+
+                else if (path.endsWith("statistical-analysis-ar.html")) {
+                  link.setAttribute(
+                    "href",
+                    "statistical-analysis.html"
+                  );
                 }
 
                 else if (path.endsWith("methods-ar.html")) {

@@ -1,0 +1,33 @@
+REGRESSION RESULTS
+------------------
+
+SUMMARY OF OUTPUT: MAXIMUM LIKELIHOOD SPATIAL LAG (METHOD = LU)
+------------------------------------------------------------------------------------
+Data set            :     unknown
+Weights matrix      :     unknown
+Dependent Variable  :         LST                Number of Observations:        4700
+Mean dependent var  :     51.1045                Number of Variables   :           5
+S.D. dependent var  :      1.8242                Degrees of Freedom    :        4695
+Pseudo R-squared    :      0.8282
+Spatial Pseudo R-squared:  0.2588
+Log likelihood      :  -5812.7342
+Sigma-square ML     :      0.5835                Akaike info criterion :   11635.468
+S.E of regression   :      0.7638                Schwarz criterion     :   11667.745
+
+------------------------------------------------------------------------------------
+            Variable     Coefficient       Std.Error     z-Statistic     Probability
+------------------------------------------------------------------------------------
+            CONSTANT         6.88707         0.37326        18.45108         0.00000
+                NDVI        -8.99813         0.45245       -19.88751         0.00000
+ Population_per_1000        -0.03895         0.01969        -1.97858         0.04786
+   Building_Coverage        -0.01079         0.00127        -8.50805         0.00000
+               W_LST         0.88512         0.00671       131.85263         0.00000
+------------------------------------------------------------------------------------
+
+SPATIAL LAG MODEL IMPACTS
+Impacts computed using the 'simple' method.
+            Variable         Direct        Indirect          Total
+                NDVI        -8.9981        -69.3277        -78.3258
+ Population_per_1000        -0.0390         -0.3001         -0.3391
+   Building_Coverage        -0.0108         -0.0831         -0.0939
+================================ END OF REPORT =====================================

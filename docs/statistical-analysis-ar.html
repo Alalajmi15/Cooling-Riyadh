@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ar" xml:lang="ar"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>التحليل الإحصائي والمكاني – Cooling Riyadh</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./assets/images/cooling-riyadh-logo.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-0e05fb45b3ee3296bd1adcc0a84aa31e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/images/cooling-riyadh-logo.png" alt="Cooling Riyadh" class="navbar-logo light-content">
+    <img src="./assets/images/cooling-riyadh-logo.png" alt="Cooling Riyadh" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Cooling Riyadh</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./urban-heat.html"> 
+<span class="menu-text">Urban Heat</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./vegetation-buildings.html"> 
+<span class="menu-text">Vegetation &amp; Buildings</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./population.html"> 
+<span class="menu-text">Population Exposure</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./priority.html"> 
+<span class="menu-text">AI &amp; Priority Areas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./statistical-analysis.html"> 
+<span class="menu-text">Statistical Analysis</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./methods.html"> 
+<span class="menu-text">Methods &amp; Data</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index-ar.html"> 
+<span class="menu-text">العربية</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content">
+<style>
+
+.navbar {
+  min-height: 86px !important;
+}
+
+.navbar-container {
+  justify-content: flex-start !important;
+}
+
+.navbar-brand {
+  display: flex !important;
+  align-items: center !important;
+  margin-right: 34px !important;
+}
+
+.navbar-logo,
+.navbar-brand img {
+  width: 72px !important;
+  height: 72px !important;
+  max-height: 72px !important;
+  object-fit: contain !important;
+  margin-right: 14px !important;
+}
+
+.navbar-brand-container {
+  flex-shrink: 0 !important;
+}
+
+.navbar-nav {
+  margin-left: 0 !important;
+  justify-content: flex-start !important;
+  gap: 8px;
+}
+
+.navbar .nav-link {
+  white-space: nowrap;
+}
+
+/* Active page underline */
+.navbar .nav-link.active {
+  position: relative;
+}
+
+.navbar .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -4px;
+  height: 4px;
+  background: #C5A45A;
+  border-radius: 999px;
+}
+
+.najdi-line-banner {
+  width: 100%;
+  height: 185px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  position: relative;
+}
+
+.najdi-line-banner img {
+  position: absolute;
+  width: 100%;
+  height: auto;
+  left: 0;
+  top: -185px;
+  object-fit: contain;
+  opacity: 0.18;
+  margin: 0;
+  padding: 0;
+}
+
+body.arabic-page .navbar-container {
+  direction: rtl !important;
+}
+
+body.arabic-page .navbar-nav {
+  direction: rtl !important;
+}
+
+body.arabic-page .navbar-brand {
+  margin-right: 0 !important;
+  margin-left: 34px !important;
+}
+
+body.arabic-page .navbar-brand img {
+  margin-right: 0 !important;
+  margin-left: 14px !important;
+}
+
+@media (max-width: 1000px) {
+
+  .navbar {
+    min-height: 76px !important;
+  }
+
+  .navbar-logo,
+  .navbar-brand img {
+    width: 62px !important;
+    height: 62px !important;
+    max-height: 62px !important;
+  }
+
+  .najdi-line-banner {
+    height: 150px;
+  }
+
+  .najdi-line-banner img {
+    top: -140px;
+    opacity: 0.17;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .navbar {
+    min-height: 68px !important;
+  }
+
+  .navbar-logo,
+  .navbar-brand img {
+    width: 52px !important;
+    height: 52px !important;
+    max-height: 52px !important;
+  }
+
+  .najdi-line-banner {
+    height: 110px;
+  }
+
+  .najdi-line-banner img {
+    top: -85px;
+    opacity: 0.16;
+  }
+}
+
+</style>
+
+<div class="najdi-line-banner">
+  <img src="assets/images/najdi-line-banner.png" alt="Traditional Saudi architectural line illustration">
+</div>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">التحليل الإحصائي والمكاني</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<style>
+
+#title-block-header {
+  display: none;
+}
+
+.stats-page {
+  max-width: 1200px;
+  width: 92%;
+  margin: 0 auto;
+  padding: 30px 0 60px;
+  color: #103A2B;
+  direction: rtl;
+  text-align: right;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+.stats-hero {
+  background: #174D38;
+  color: #FAF7F0;
+  padding: 45px 30px;
+  border-bottom: 5px solid #C5A45A;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.stats-hero h1 {
+  color: #FAF7F0;
+  font-size: 2.8rem;
+  font-weight: 700;
+}
+
+.stats-hero h2 {
+  color: #C5A45A;
+  font-size: 1.3rem;
+}
+
+.stats-hero p {
+  line-height: 1.9;
+}
+
+.stats-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.stats-kpi {
+  background: #FAF7F0;
+  border-top: 4px solid #C5A45A;
+  border-radius: 10px;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+.stats-kpi strong {
+  display: block;
+  font-size: 2.2rem;
+  color: #174D38;
+  direction: ltr;
+}
+
+.stats-section {
+  background: #ffffff;
+  border: 1px solid #EAE1CF;
+  border-radius: 12px;
+  padding: 30px;
+  margin: 30px 0;
+  box-shadow: 0 5px 20px rgba(23,77,56,0.05);
+}
+
+.stats-section h2 {
+  color: #174D38;
+  border-bottom: 2px solid #C5A45A;
+  padding-bottom: 14px;
+  font-weight: 700;
+}
+
+.stats-section p,
+.stats-section li {
+  line-height: 1.95;
+}
+
+.stats-section img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 25px auto;
+  border-radius: 8px;
+}
+
+.stats-note {
+  background: #FAF7F0;
+  border-right: 5px solid #C5A45A;
+  padding: 20px;
+  margin: 22px 0;
+  border-radius: 5px;
+}
+
+.stats-flow {
+  max-width: 850px;
+  margin: 30px auto;
+  text-align: center;
+}
+
+.stats-flow-step {
+  background: #174D38;
+  color: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  border-bottom: 3px solid #C5A45A;
+  line-height: 1.9;
+}
+
+.stats-flow-light {
+  background: #F0E7D4;
+  color: #174D38;
+  padding: 20px;
+  border-radius: 8px;
+  line-height: 1.9;
+}
+
+.stats-arrow {
+  color: #C5A45A;
+  font-size: 30px;
+  padding: 5px;
+}
+
+.stats-flow-branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 15px;
+}
+
+.stats-page table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+}
+
+.stats-page th {
+  background: #174D38;
+  color: white;
+  padding: 12px;
+}
+
+.stats-page td {
+  padding: 12px;
+  border-bottom: 1px solid #EAE1CF;
+}
+
+.stats-page tr:nth-child(even) {
+  background: #FAF7F0;
+}
+
+.stats-footer {
+  background: #174D38;
+  color: #FAF7F0;
+  padding: 35px;
+  border-radius: 10px;
+  text-align: center;
+  border-bottom: 5px solid #C5A45A;
+}
+
+.stats-footer h2 {
+  color: #C5A45A;
+}
+
+@media (max-width: 768px) {
+  .stats-section {
+    padding: 18px;
+    overflow-x: auto;
+  }
+
+  .stats-hero h1 {
+    font-size: 2rem;
+  }
+}
+
+</style>
+<div class="stats-page">
+<div style="text-align:left; margin-bottom:20px;">
+<p><a href="statistical-analysis.html">English</a></p>
+</div>
+<div class="stats-hero">
+<h1>
+التحليل الإحصائي والمكاني
+</h1>
+<h2 class="anchored">
+تبريد الرياض — التوسع البحثي
+</h2>
+<p>
+فهم العلاقات المكانية، وتقييم أداء النماذج الإحصائية، ودراسة مدى استقرار نتائج أولويات التشجير الحضري.
+</p>
+</div>
+<div class="stats-kpis">
+<div class="stats-kpi">
+<p><strong>4,700</strong> خلية مكانية أصلية</p>
+</div>
+<div class="stats-kpi">
+<p><strong>9</strong> تحليلات إضافية</p>
+</div>
+<div class="stats-kpi">
+<p><strong>100%</strong> تطابق تصنيف الأولويات الأصلية</p>
+</div>
+<div class="stats-kpi">
+<p><strong>1,196</strong> خلية ذات أولوية مرتفعة مستقرة</p>
+</div>
+</div>
+<section class="stats-section">
+<section id="نظرة-عامة-على-التوسع-البحثي" class="level2">
+<h2 class="anchored" data-anchor-id="نظرة-عامة-على-التوسع-البحثي">نظرة عامة على التوسع البحثي</h2>
+<p>يمثل هذا القسم امتدادًا لمشروع تبريد الرياض من خلال مجموعة من التحليلات الإحصائية والمكانية الإضافية.</p>
+<p>يهدف التوسع البحثي إلى فهم العلاقات بين حرارة سطح الأرض والخصائص العمرانية والبيئية، ودراسة الاعتماد المكاني، وتقييم مدى استقرار نتائج التجميع وأولويات التشجير.</p>
+<p>تعتمد التحليلات الإضافية على البيانات المكانية التي جرى إعدادها سابقًا، دون استبدال المنهجية الأصلية أو تغيير نتائج المشروع الأساسية.</p>
+<p>تم تطوير هذا القسم استجابةً لملاحظات أكاديمية تهدف إلى تعزيز التحليل الإحصائي والمكاني للمشروع.</p>
+<section id="مخطط-المنهجية-البحثية" class="level3">
+<h3 class="anchored" data-anchor-id="مخطط-المنهجية-البحثية">مخطط المنهجية البحثية</h3>
+<div class="stats-flow">
+<div class="stats-flow-step">
+<p><strong>البيانات المكانية الأصلية</strong><br> 4,700 خلية مكانية | شبكة بدقة 500 متر</p>
+</div>
+<div class="stats-arrow">
+↓
+</div>
+<div class="stats-flow-light">
+<p><strong>المؤشرات العمرانية والبيئية الأربعة</strong><br> حرارة الأسطح · الغطاء النباتي · السكان · تغطية المباني</p>
+</div>
+<div class="stats-arrow">
+↓
+</div>
+<div class="stats-flow-branches">
+<div class="stats-flow-step">
+<p><strong>التحليل الاستكشافي</strong><br> تحليل الارتباط<br> تقييم التجميع<br> Moran’s I<br> LISA</p>
+</div>
+<div class="stats-flow-step">
+<p><strong>النمذجة الإحصائية</strong><br> OLS<br> Spatial Lag<br> Spatial Error<br> GWR</p>
+</div>
+<div class="stats-flow-step">
+<p><strong>تقييم استقرار النتائج</strong><br> تحليل حساسية الأوزان<br> تقييم المقياس المكاني<br> MAUP</p>
+</div>
+</div>
+<div class="stats-arrow">
+↓
+</div>
+<div class="stats-flow-light">
+<p><strong>النتائج البحثية المتكاملة</strong></p>
+</div>
+<div class="stats-arrow">
+↓
+</div>
+<div class="stats-flow-step">
+<p><strong>دعم التخطيط الحضري واتخاذ القرار</strong></p>
+</div>
+</div>
+</section>
+<section class="stats-section">
+</section>
+</section>
+<section id="تحليل-الارتباط-correlation-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="تحليل-الارتباط-correlation-analysis">01 — تحليل الارتباط (Correlation Analysis)</h2>
+<p>تم استخدام معامل ارتباط بيرسون (Pearson Correlation) لدراسة اتجاه وقوة العلاقات الخطية بين المؤشرات الأربعة المستخدمة في المشروع.</p>
+<p>شمل التحليل جميع الخلايا المكانية البالغ عددها 4,700 خلية، دون استبعاد أي مشاهدة.</p>
+<p><img src="assets/statistical/01_correlation_heatmap.png" class="img-fluid" alt="مصفوفة الارتباط بين المؤشرات العمرانية والبيئية الأربعة"></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>العلاقة</th>
+<th style="text-align: right;">معامل ارتباط بيرسون</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الحرارة والغطاء النباتي</td>
+<td style="text-align: right;">-0.380</td>
+</tr>
+<tr class="even">
+<td>الحرارة والسكان</td>
+<td style="text-align: right;">-0.229</td>
+</tr>
+<tr class="odd">
+<td>الحرارة وتغطية المباني</td>
+<td style="text-align: right;">-0.096</td>
+</tr>
+<tr class="even">
+<td>الغطاء النباتي والسكان</td>
+<td style="text-align: right;">-0.099</td>
+</tr>
+<tr class="odd">
+<td>الغطاء النباتي وتغطية المباني</td>
+<td style="text-align: right;">-0.340</td>
+</tr>
+<tr class="even">
+<td>السكان وتغطية المباني</td>
+<td style="text-align: right;">0.693</td>
+</tr>
+</tbody>
+</table>
+<div class="stats-note">
+<p><strong>أبرز النتائج</strong></p>
+<p>أظهر مؤشر الغطاء النباتي أقوى ارتباط خطي مع حرارة الأسطح مقارنة بالمؤشرين الآخرين.</p>
+<p>كما أظهرت النتائج ارتباطًا موجبًا بين السكان وتغطية المباني، وهو أقوى ارتباط بين المؤشرات المدروسة.</p>
+<p>تعبر هذه النتائج عن علاقات إحصائية، ولا تثبت وجود علاقات سببية.</p>
+</div>
+</section>
+<section class="stats-section">
+</section>
+<section id="تقييم-التجميع-cluster-evaluation" class="level2">
+<h2 class="anchored" data-anchor-id="تقييم-التجميع-cluster-evaluation">02 — تقييم التجميع (Cluster Evaluation)</h2>
+<p>تم تقييم نتائج خوارزمية K-Means الأصلية باستخدام طريقتين:</p>
+<ul>
+<li>طريقة الكوع (Elbow Method).</li>
+<li>معامل تقييم التجميع (Silhouette Score).</li>
+</ul>
+<p>شمل التقييم سبعة خيارات لعدد المجموعات، تتراوح من مجموعتين إلى ثماني مجموعات.</p>
+<p><img src="assets/statistical/02_cluster_evaluation.png" class="img-fluid" alt="تقييم عدد المجموعات باستخدام طريقة الكوع ومعامل Silhouette"></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">عدد المجموعات</th>
+<th style="text-align: right;">Silhouette Score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.3494</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.3446</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.3665</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.3642</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.2957</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.2979</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.2705</td>
+</tr>
+</tbody>
+</table>
+<div class="stats-note">
+<p><strong>لماذا خمس مجموعات؟</strong></p>
+<p>حققت أربع مجموعات أعلى قيمة لمعامل Silhouette، بينما حققت خمس مجموعات قيمة قريبة جدًا، بفارق مقداره 0.0023 فقط.</p>
+<p>تم الاحتفاظ بالمجموعات الخمس الأصلية لأنها توفر تفاصيل عمرانية إضافية مع أداء إحصائي مقارب.</p>
+<p>يمثل هذا الاختيار توازنًا عمليًا بين جودة التجميع وإمكانية تفسير الأنماط العمرانية، ولا يعني أنه التصنيف الأمثل إحصائيًا بصورة قاطعة.</p>
+</div>
+</section>
+<section class="stats-section">
+</section>
+<section id="الارتباط-الذاتي-المكاني-العام-global-morans-i" class="level2">
+<h2 class="anchored" data-anchor-id="الارتباط-الذاتي-المكاني-العام-global-morans-i">03 — الارتباط الذاتي المكاني العام (Global Moran’s I)</h2>
+<p>تم استخدام معامل Moran’s I لدراسة مدى تجمع القيم المتشابهة مكانيًا داخل مدينة الرياض.</p>
+<p>اعتمد التحليل على الأوزان المكانية من نوع Queen Contiguity، التي تعتبر الخلايا المتشاركة في ضلع أو زاوية خلايا متجاورة، مع إجراء 999 تبديلًا عشوائيًا.</p>
+<p>لم تحتوي البيانات على خلايا مكانية معزولة.</p>
+<p><img src="assets/statistical/03_global_morans_i.png" class="img-fluid" alt="مقارنة الارتباط المكاني العام بين المؤشرات الأربعة"></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>المؤشر</th>
+<th style="text-align: right;">Moran’s I</th>
+<th style="text-align: right;">القيمة الاحتمالية التقريبية</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>حرارة الأسطح</td>
+<td style="text-align: right;">0.7951</td>
+<td style="text-align: right;">0.001</td>
+</tr>
+<tr class="even">
+<td>السكان</td>
+<td style="text-align: right;">0.7337</td>
+<td style="text-align: right;">0.001</td>
+</tr>
+<tr class="odd">
+<td>تغطية المباني</td>
+<td style="text-align: right;">0.6146</td>
+<td style="text-align: right;">0.001</td>
+</tr>
+<tr class="even">
+<td>الغطاء النباتي</td>
+<td style="text-align: right;">0.6071</td>
+<td style="text-align: right;">0.001</td>
+</tr>
+</tbody>
+</table>
+<div class="stats-note">
+<p><strong>أبرز النتائج</strong></p>
+<p>أظهرت المؤشرات الأربعة ارتباطًا مكانيًا موجبًا، وسجلت حرارة الأسطح أعلى قيمة.</p>
+<p>يشير ذلك إلى أن المناطق ذات درجات الحرارة المتشابهة تميل إلى التجمع بالقرب من بعضها.</p>
+</div>
+</section>
+<section class="stats-section">
+</section>
+<section id="الارتباط-الذاتي-المكاني-المحلي-lisa" class="level2">
+<h2 class="anchored" data-anchor-id="الارتباط-الذاتي-المكاني-المحلي-lisa">04 — الارتباط الذاتي المكاني المحلي (LISA)</h2>
+<p>يساعد تحليل LISA على تحديد مواقع التجمعات المكانية والقيم الشاذة مكانيًا، بدلًا من الاكتفاء بقياس الارتباط المكاني على مستوى منطقة الدراسة بالكامل.</p>
+<p><img src="assets/statistical/04_lisa_cluster_maps.png" class="img-fluid" alt="خرائط التجمعات المكانية المحلية للمؤشرات الأربعة في الرياض"></p>
+<section id="تصنيفات-التجمعات-المكانية" class="level3">
+<h3 class="anchored" data-anchor-id="تصنيفات-التجمعات-المكانية">تصنيفات التجمعات المكانية</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>التصنيف</th>
+<th>التفسير</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>High-High</td>
+<td>قيم مرتفعة محاطة بقيم مرتفعة</td>
+</tr>
+<tr class="even">
+<td>Low-Low</td>
+<td>قيم منخفضة محاطة بقيم منخفضة</td>
+</tr>
+<tr class="odd">
+<td>High-Low</td>
+<td>قيم مرتفعة محاطة بقيم منخفضة</td>
+</tr>
+<tr class="even">
+<td>Low-High</td>
+<td>قيم منخفضة محاطة بقيم مرتفعة</td>
+</tr>
+<tr class="odd">
+<td>Not Significant</td>
+<td>غير دالة وفق الاختبار المستخدم</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="نتائج-التحليل" class="level3">
+<h3 class="anchored" data-anchor-id="نتائج-التحليل">نتائج التحليل</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>المؤشر</th>
+<th style="text-align: right;">عدد الخلايا الدالة محليًا</th>
+<th style="text-align: right;">النسبة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>حرارة الأسطح</td>
+<td style="text-align: right;">2,350</td>
+<td style="text-align: right;">50.0%</td>
+</tr>
+<tr class="even">
+<td>الغطاء النباتي</td>
+<td style="text-align: right;">1,402</td>
+<td style="text-align: right;">29.8%</td>
+</tr>
+<tr class="odd">
+<td>السكان</td>
+<td style="text-align: right;">2,830</td>
+<td style="text-align: right;">60.2%</td>
+</tr>
+<tr class="even">
+<td>تغطية المباني</td>
+<td style="text-align: right;">2,275</td>
+<td style="text-align: right;">48.4%</td>
+</tr>
+</tbody>
+</table>
+<p>ظهرت تجمعات الحرارة المرتفعة بصورة واضحة في الأجزاء الشرقية والجنوبية الشرقية من منطقة الدراسة.</p>
+<div class="stats-note">
+<p><strong>حدود التفسير</strong></p>
+<p>تم استخدام مستوى دلالة إحصائية قدره 0.05 دون تصحيح الاختبارات المتعددة.</p>
+<p>لذلك تعتبر هذه الخرائط نتائج استكشافية للأنماط المكانية وليست إثباتًا إحصائيًا نهائيًا لكل تجمع محلي.</p>
+</div>
+</section>
+<section class="stats-section">
+</section>
+</section>
+<section id="الانحدار-بطريقة-المربعات-الصغرى-ols" class="level2">
+<h2 class="anchored" data-anchor-id="الانحدار-بطريقة-المربعات-الصغرى-ols">05 — الانحدار بطريقة المربعات الصغرى (OLS)</h2>
+<p>تم استخدام نموذج OLS لدراسة العلاقة بين حرارة سطح الأرض والغطاء النباتي والسكان وتغطية المباني.</p>
+<p>استخدمت حرارة الأسطح كمتغير تابع، بينما استخدمت المؤشرات الثلاثة الأخرى كمتغيرات تفسيرية. وتم التعبير عن السكان بوحدات من ألف نسمة لتسهيل تفسير المعاملات.</p>
+<p><img src="assets/statistical/05_ols_diagnostics.png" class="img-fluid" alt="الرسومات التشخيصية لنموذج الانحدار OLS"></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>المقياس</th>
+<th style="text-align: right;">النتيجة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>معامل التحديد R²</td>
+<td style="text-align: right;">0.2212</td>
+</tr>
+<tr class="even">
+<td>معامل التحديد المعدل</td>
+<td style="text-align: right;">0.2207</td>
+</tr>
+<tr class="odd">
+<td>RMSE</td>
+<td style="text-align: right;">1.6096 °C</td>
+</tr>
+<tr class="even">
+<td>MAE</td>
+<td style="text-align: right;">1.2162 °C</td>
+</tr>
+<tr class="odd">
+<td>AIC</td>
+<td style="text-align: right;">17,820.22</td>
+</tr>
+<tr class="even">
+<td>Moran’s I للبواقي</td>
+<td style="text-align: right;">0.7664</td>
+</tr>
+</tbody>
+</table>
+<section id="معاملات-الانحدار" class="level3">
+<h3 class="anchored" data-anchor-id="معاملات-الانحدار">معاملات الانحدار</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>المتغير</th>
+<th style="text-align: right;">معامل الانحدار</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الغطاء النباتي NDVI</td>
+<td style="text-align: right;">-25.4048</td>
+</tr>
+<tr class="even">
+<td>السكان لكل ألف نسمة</td>
+<td style="text-align: right;">-0.4443</td>
+</tr>
+<tr class="odd">
+<td>تغطية المباني</td>
+<td style="text-align: right;">-0.0146</td>
+</tr>
+</tbody>
+</table>
+<p>مع ثبات المتغيرات الأخرى، ارتبطت زيادة مؤشر NDVI بمقدار 0.1 بانخفاض مقدر في حرارة الأسطح يبلغ نحو 2.54 درجة مئوية.</p>
+<p>لا ينبغي تفسير هذه النتيجة على أنها تأثير سببي مباشر للتشجير.</p>
+</section>
+<section id="التوزيع-المكاني-للبواقي" class="level3">
+<h3 class="anchored" data-anchor-id="التوزيع-المكاني-للبواقي">التوزيع المكاني للبواقي</h3>
+<p><img src="assets/statistical/05_ols_residual_map.png" class="img-fluid" alt="خريطة التوزيع المكاني لبواقي نموذج OLS"></p>
+<div class="stats-note">
+<p><strong>تشخيص النموذج</strong></p>
+<p>تراوحت قيم معامل تضخم التباين VIF بين 1.1781 و2.2469، مما لا يشير إلى مشكلة كبيرة في التعدد الخطي وفق الحدود المتعارف عليها.</p>
+<p>كما أظهر اختبار Breusch-Pagan مؤشرات على عدم ثبات تباين البواقي، بينما أظهر Moran’s I ارتباطًا مكانيًا قويًا في البواقي.</p>
+<p>لذلك يجب التعامل بحذر مع الاستدلال الإحصائي التقليدي لنموذج OLS.</p>
+</div>
+</section>
+<section class="stats-section">
+</section>
+</section>
+<section id="الانحدار-المكاني-spatial-regression" class="level2">
+<h2 class="anchored" data-anchor-id="الانحدار-المكاني-spatial-regression">06 — الانحدار المكاني (Spatial Regression)</h2>
+<p>تم تطبيق نموذجي الانحدار المكاني Spatial Lag وSpatial Error لدراسة الاعتماد المكاني الذي ظهر في بواقي نموذج OLS.</p>
+<section id="مخطط-تقييم-النماذج-المكانية" class="level3">
+<h3 class="anchored" data-anchor-id="مخطط-تقييم-النماذج-المكانية">مخطط تقييم النماذج المكانية</h3>
+<div class="stats-flow">
+<div class="stats-flow-step">
+<p><strong>نموذج OLS الأساسي</strong></p>
+</div>
+<div class="stats-arrow">
+↓
+</div>
+<div class="stats-flow-light">
+<p>تحليل البواقي واختبارات LM</p>
+</div>
+<div class="stats-arrow">
+↓
+</div>
+<div class="stats-flow-branches">
+<div class="stats-flow-step">
+<p><strong>Spatial Lag Model</strong><br> الاعتماد المكاني في المتغير التابع</p>
+</div>
+<div class="stats-flow-step">
+<p><strong>Spatial Error Model</strong><br> الاعتماد المكاني في عملية الأخطاء</p>
+</div>
+</div>
+<div class="stats-arrow">
+↓
+</div>
+<div class="stats-flow-light">
+<p>مقارنة AIC وتشخيص الاعتماد المكاني المتبقي</p>
+</div>
+</div>
+<p><img src="assets/statistical/06_spatial_regression_comparison.png" class="img-fluid" alt="مقارنة أداء نماذج الانحدار التقليدي والمكاني"></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>النموذج</th>
+<th style="text-align: right;">AIC</th>
+<th style="text-align: right;">Moran’s I للبواقي أو الأخطاء المفلترة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OLS</td>
+<td style="text-align: right;">17,820.22</td>
+<td style="text-align: right;">0.7664</td>
+</tr>
+<tr class="even">
+<td>Spatial Lag</td>
+<td style="text-align: right;">11,635.47</td>
+<td style="text-align: right;">0.0259</td>
+</tr>
+<tr class="odd">
+<td>Spatial Error</td>
+<td style="text-align: right;">11,261.96</td>
+<td style="text-align: right;">-0.0202</td>
+</tr>
+</tbody>
+</table>
+<p><img src="assets/statistical/06_spatial_residual_maps.png" class="img-fluid" alt="مقارنة التوزيع المكاني للبواقي والأخطاء المفلترة"></p>
+<div class="stats-note">
+<p><strong>اختيار النموذج</strong></p>
+<p>تم تفضيل نموذج Spatial Error بصورة مبدئية بين النماذج الثلاثة، استنادًا إلى معيار AIC ونتائج الاختبارات التشخيصية.</p>
+<p>ساهم النموذجان المكانيان في تقليل مقدار الارتباط المكاني المتبقي بصورة كبيرة، إلا أن هذا الارتباط ظل دالًا وفق الاختبارات المستخدمة.</p>
+<p>تمثل مقاييس الأخطاء المعروضة أداء النماذج داخل عينة الدراسة، ولا تمثل تحققًا مستقلًا من دقة التنبؤ. كما تختلف طريقة تعريف البواقي والقيم المقدرة بين النماذج المكانية.</p>
+</div>
+</section>
+<section class="stats-section">
+</section>
+</section>
+<section id="الانحدار-الموزون-جغرافيا-gwr" class="level2">
+<h2 class="anchored" data-anchor-id="الانحدار-الموزون-جغرافيا-gwr">07 — الانحدار الموزون جغرافيًا (GWR)</h2>
+<p>تم استخدام الانحدار الموزون جغرافيًا لدراسة كيفية اختلاف العلاقات المقدرة بين حرارة الأسطح والخصائص العمرانية من منطقة إلى أخرى داخل الرياض.</p>
+<p>اعتمد النموذج على دالة وزن مكانية تكيفية من نوع Adaptive Bisquare Kernel، مع نطاق مكاني مقداره 49 مشاهدة مجاورة، تم اختياره باستخدام معيار AICc.</p>
+<p><img src="assets/statistical/07_gwr_local_maps.png" class="img-fluid" alt="خرائط معاملات الانحدار المحلية ومعامل التحديد المحلي"></p>
+<section id="مقارنة-ols-وgwr" class="level3">
+<h3 class="anchored" data-anchor-id="مقارنة-ols-وgwr">مقارنة OLS وGWR</h3>
+<p><img src="assets/statistical/07_gwr_model_comparison.png" class="img-fluid" alt="مقارنة أداء نموذجي OLS وGWR"></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>المقياس</th>
+<th style="text-align: right;">OLS</th>
+<th style="text-align: right;">GWR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R²</td>
+<td style="text-align: right;">0.2212</td>
+<td style="text-align: right;">0.8916</td>
+</tr>
+<tr class="even">
+<td>Adjusted R²</td>
+<td style="text-align: right;">0.2207</td>
+<td style="text-align: right;">0.8682</td>
+</tr>
+<tr class="odd">
+<td>AIC</td>
+<td style="text-align: right;">17,820.22</td>
+<td style="text-align: right;">10,217.34</td>
+</tr>
+<tr class="even">
+<td>RMSE</td>
+<td style="text-align: right;">1.6096</td>
+<td style="text-align: right;">0.6005</td>
+</tr>
+<tr class="odd">
+<td>Moran’s I للبواقي</td>
+<td style="text-align: right;">0.7664</td>
+<td style="text-align: right;">0.0949</td>
+</tr>
+</tbody>
+</table>
+<div class="stats-note">
+<p><strong>أبرز النتائج</strong></p>
+<p>أدى السماح بتغير معاملات الانحدار جغرافيًا إلى تحسين ملاءمة النموذج للبيانات داخل عينة الدراسة مقارنة بنموذج OLS.</p>
+<p>لكن صغر النطاق المكاني نسبيًا ووجود بعض المعاملات المحلية المتطرفة يستدعيان الحذر عند تفسير النتائج.</p>
+<p>تمثل المعاملات المحلية نتائج استكشافية، ولا تثبت وجود تأثيرات سببية أو علاقات محلية دالة إحصائيًا.</p>
+<p>يمكن للتحقق المتقاطع المكاني وفحص التعدد الخطي المحلي أن يسهما في تقييم استقرار النموذج مستقبلًا.</p>
+</div>
+</section>
+<section class="stats-section">
+</section>
+</section>
+<section id="تحليل-حساسية-الأوزان-weight-sensitivity-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="تحليل-حساسية-الأوزان-weight-sensitivity-analysis">08 — تحليل حساسية الأوزان (Weight Sensitivity Analysis)</h2>
+<p>تم اختبار خمسة سيناريوهات مختلفة للأوزان لتقييم مدى تأثر نتائج أولوية التشجير بتغير الأهمية النسبية للمؤشرات الأربعة.</p>
+<p>تم الاحتفاظ بمؤشر الأولوية الأصلي دون تعديل.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>السيناريو</th>
+<th style="text-align: right;">الحرارة</th>
+<th style="text-align: right;">انخفاض الغطاء النباتي</th>
+<th style="text-align: right;">السكان</th>
+<th style="text-align: right;">المباني</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الأوزان الأصلية</td>
+<td style="text-align: right;">35%</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">10%</td>
+</tr>
+<tr class="even">
+<td>الأوزان المتساوية</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">25%</td>
+</tr>
+<tr class="odd">
+<td>التركيز على الحرارة</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">10%</td>
+</tr>
+<tr class="even">
+<td>التركيز على الغطاء النباتي</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">10%</td>
+</tr>
+<tr class="odd">
+<td>التركيز على السكان</td>
+<td style="text-align: right;">25%</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">45%</td>
+<td style="text-align: right;">10%</td>
+</tr>
+</tbody>
+</table>
+<p><img src="assets/statistical/08_sensitivity_comparison.png" class="img-fluid" alt="مقارنة استقرار نتائج الأولوية عند تغيير الأوزان"></p>
+<p><img src="assets/statistical/08_sensitivity_maps.png" class="img-fluid" alt="خرائط سيناريوهات أولوية التشجير واستقرارها المكاني"></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>السيناريو</th>
+<th style="text-align: right;">ارتباط ترتيب الأولويات</th>
+<th style="text-align: right;">الاحتفاظ بالأولوية المرتفعة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الأوزان المتساوية</td>
+<td style="text-align: right;">0.9719</td>
+<td style="text-align: right;">91.44%</td>
+</tr>
+<tr class="even">
+<td>التركيز على الحرارة</td>
+<td style="text-align: right;">0.9119</td>
+<td style="text-align: right;">83.88%</td>
+</tr>
+<tr class="odd">
+<td>التركيز على الغطاء النباتي</td>
+<td style="text-align: right;">0.9706</td>
+<td style="text-align: right;">92.50%</td>
+</tr>
+<tr class="even">
+<td>التركيز على السكان</td>
+<td style="text-align: right;">0.9412</td>
+<td style="text-align: right;">84.79%</td>
+</tr>
+</tbody>
+</table>
+<div class="stats-kpis">
+<div class="stats-kpi">
+<p><strong>1,196</strong> خلية حافظت على أولويتها المرتفعة</p>
+</div>
+<div class="stats-kpi">
+<p><strong>25.45%</strong> من إجمالي الخلايا المكانية</p>
+</div>
+<div class="stats-kpi">
+<p><strong>63.6%</strong> من خلايا الأولوية المرتفعة الأصلية</p>
+</div>
+</div>
+<div class="stats-note">
+<p><strong>الأهمية التخطيطية</strong></p>
+<p>حافظ جزء كبير من مناطق الأولوية المرتفعة الأصلية على تصنيفها عند استخدام السيناريوهات البديلة المختبرة.</p>
+<p>تمثل الخلايا التي حافظت على أولويتها المرتفعة في جميع السيناريوهات نقطة انطلاق مفيدة لإجراء دراسات تخطيطية أكثر تفصيلًا.</p>
+<p>لا يثبت هذا التحليل أن الأوزان الأصلية هي الأفضل علميًا، وإنما يوضح مدى استقرار النتائج ضمن مجموعة السيناريوهات المختبرة.</p>
+<p>كما أن التصنيف الكمي Quantile Classification يحافظ على عدد خلايا الأولوية المرتفعة، لذلك يركز التحليل على تغير مواقع الخلايا وترتيبها النسبي.</p>
+</div>
+</section>
+<section class="stats-section">
+</section>
+<section id="مشكلة-الوحدة-المساحية-القابلة-للتعديل-maup" class="level2">
+<h2 class="anchored" data-anchor-id="مشكلة-الوحدة-المساحية-القابلة-للتعديل-maup">09 — مشكلة الوحدة المساحية القابلة للتعديل (MAUP)</h2>
+<p>تمت دراسة أثر المقياس المكاني من خلال مقارنة شبكة المشروع الأصلية البالغة 500 متر مع وحدات مكانية مجمعة بمقياسي 1,000 و2,000 متر.</p>
+<p>تم الاحتفاظ بالمؤشرات الأربعة الأصلية، وتعريف مؤشر السكان باستخدام العدد المطلق، والأوزان الأصلية، وطريقة التطبيع والتصنيف.</p>
+<p><img src="assets/statistical/09_maup_statistical_comparison.png" class="img-fluid" alt="مقارنة النتائج الإحصائية عبر المقاييس المكانية الثلاثة"></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>المؤشر</th>
+<th style="text-align: right;">500 متر</th>
+<th style="text-align: right;">1,000 متر</th>
+<th style="text-align: right;">2,000 متر</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>عدد الوحدات المكانية</td>
+<td style="text-align: right;">4,700</td>
+<td style="text-align: right;">1,190</td>
+<td style="text-align: right;">331</td>
+</tr>
+<tr class="even">
+<td>الانحراف المعياري للحرارة</td>
+<td style="text-align: right;">1.8242</td>
+<td style="text-align: right;">1.6780</td>
+<td style="text-align: right;">1.5917</td>
+</tr>
+<tr class="odd">
+<td>ارتباط الحرارة والغطاء النباتي</td>
+<td style="text-align: right;">-0.3798</td>
+<td style="text-align: right;">-0.4120</td>
+<td style="text-align: right;">-0.4329</td>
+</tr>
+<tr class="even">
+<td>الاحتفاظ بالأولوية المرتفعة</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">82.71%</td>
+<td style="text-align: right;">78.19%</td>
+</tr>
+<tr class="odd">
+<td>تطابق تصنيف الأولويات</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">56.11%</td>
+<td style="text-align: right;">44.70%</td>
+</tr>
+</tbody>
+</table>
+<p><img src="assets/statistical/09_maup_priority_maps.png" class="img-fluid" alt="مقارنة خرائط أولوية التشجير عبر ثلاثة مقاييس مكانية"></p>
+<div class="stats-note">
+<p><strong>أثر المقياس المكاني</strong></p>
+<p>أدى تجميع الخلايا المكانية إلى انخفاض التباين في درجات الحرارة وتغير بعض العلاقات الإحصائية وتصنيفات الأولوية.</p>
+<p>تم الاحتفاظ بشبكة 500 متر كوحدة التحليل الأساسية لأنها توفر تفاصيل مكانية أكبر عند إجراء التقييمات التخطيطية.</p>
+<p>تعكس الاختلافات أثر التجميع المكاني وتجميع السكان وإعادة التطبيع والتصنيف عند كل مقياس.</p>
+<p>يقتصر هذا التقييم الاستكشافي على أثر المقياس المكاني من مشكلة MAUP. وتم بناء الوحدات الأكبر باستخدام مراكز الخلايا الأصلية، دون اختبار مواقع بداية بديلة للشبكة أو مقاييس مكانية أدق.</p>
+</div>
+</section>
+<section class="stats-section">
+</section>
+<section id="التحقق-من-اتساق-النتائج-مع-المشروع-الأصلي" class="level2">
+<h2 class="anchored" data-anchor-id="التحقق-من-اتساق-النتائج-مع-المشروع-الأصلي">التحقق من اتساق النتائج مع المشروع الأصلي</h2>
+<p>تمت مقارنة نتائج التحليلات الإضافية مع ملفات النتائج المحفوظة سابقًا للتحقق من المحافظة على العمل الأصلي.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>عنصر التحقق</th>
+<th>النتيجة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>عدد الخلايا الأصلية</td>
+<td>4,700</td>
+</tr>
+<tr class="even">
+<td>المؤشرات الأربعة الأصلية</td>
+<td>متطابقة</td>
+</tr>
+<tr class="odd">
+<td>المجموعات العمرانية الخمس</td>
+<td>محفوظة</td>
+</tr>
+<tr class="even">
+<td>Adjusted Rand Index</td>
+<td>1.000000</td>
+</tr>
+<tr class="odd">
+<td>درجات الأولوية الأصلية</td>
+<td>متطابقة</td>
+</tr>
+<tr class="even">
+<td>تطابق تصنيف الأولويات</td>
+<td>100%</td>
+</tr>
+<tr class="odd">
+<td>خلايا الأولوية المرتفعة الأصلية</td>
+<td>1,880</td>
+</tr>
+</tbody>
+</table>
+<div class="stats-note">
+<p><strong>النزاهة البحثية</strong></p>
+<p>تهدف التحليلات الإحصائية والمكانية الإضافية إلى تعزيز المشروع الأصلي، وليس استبدال نتائج التجميع أو مؤشر الأولوية أو البيانات المكانية الأصلية.</p>
+<p>لا يعتبر الاتفاق بين نتائج K-Means ومؤشر الأولوية تحققًا مستقلًا، نظرًا لاعتماد الطريقتين على المؤشرات الأربعة نفسها.</p>
+</div>
+</section>
+<section class="stats-section">
+</section>
+<section id="القيود-البحثية" class="level2">
+<h2 class="anchored" data-anchor-id="القيود-البحثية">القيود البحثية</h2>
+<ul>
+<li>لا تمثل حرارة سطح الأرض درجة حرارة الهواء أو الراحة الحرارية للإنسان بصورة مباشرة.</li>
+<li>تمثل المشاهد الفضائية ظروفًا صيفية مختارة، وليس الأنماط الحرارية طوال العام.</li>
+<li>تعتمد البيانات السكانية على التقديرات وليست أعدادًا رسمية من التعداد السكاني.</li>
+<li>لا تثبت العلاقات الإحصائية وجود علاقات سببية.</li>
+<li>تعتبر نتائج LISA استكشافية لعدم تصحيح الاختبارات المحلية المتعددة.</li>
+<li>قد تتأثر نماذج الانحدار بالمتغيرات غير المدرجة وعدم ثبات تباين الأخطاء والاعتماد المكاني المتبقي.</li>
+<li>قد تتأثر معاملات GWR باختيار النطاق المكاني والتعدد الخطي المحلي.</li>
+<li>تم تقييم أداء النماذج داخل عينة الدراسة دون تحقق مكاني مستقل.</li>
+<li>يغطي تحليل الحساسية مجموعة مختارة من سيناريوهات الأوزان وليس جميع الأوزان الممكنة.</li>
+<li>يختبر تحليل MAUP أثر المقياس المكاني دون اختبار طرق تقسيم مكانية بديلة.</li>
+<li>يمثل مؤشر الأولوية ترتيبًا نسبيًا للمناطق وليس حدودًا علمية ثابتة لتنفيذ التدخلات.</li>
+</ul>
+</section>
+<section class="stats-section">
+</section>
+<section id="الخلاصة-والأهمية-التخطيطية" class="level2">
+<h2 class="anchored" data-anchor-id="الخلاصة-والأهمية-التخطيطية">الخلاصة والأهمية التخطيطية</h2>
+<p>توفر التحليلات الإحصائية والمكانية الإضافية فهمًا أكثر تفصيلًا لأنماط الحرارة الحضرية وعلاقتها بالغطاء النباتي والسكان وتغطية المباني في مدينة الرياض.</p>
+<p>وتوضح النتائج أهمية مراعاة الاعتماد المكاني والظروف المحلية والأوزان المستخدمة والمقياس المكاني عند تفسير أولويات التشجير.</p>
+<p>كما تمثل الخلايا البالغ عددها 1,196 خلية، التي حافظت على أولويتها المرتفعة عبر جميع السيناريوهات المختبرة، نقطة انطلاق مفيدة لإجراء تقييمات حضرية وبيئية أكثر تفصيلًا.</p>
+<p>يظل مشروع تبريد الرياض أداة للتحليل المكاني ودعم التخطيط واتخاذ القرار. ويتطلب تنفيذ تدخلات تشجير محددة دراسة إضافية لملكية الأراضي وشبكات الري والبنية التحتية وظروف المواقع.</p>
+</section>
+<div class="stats-footer">
+<h2 class="anchored">
+تبريد الرياض
+</h2>
+<p>
+من البيانات المكانية إلى التخطيط الحضري المستنير
+</p>
+<p>
+الهيلم فهد العجمي<br> ماجستير التحليلات المكانية الحضرية<br> جامعة بنسلفانيا | 2026
+</p>
+</div>
+</section>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const path = window.location.pathname.toLowerCase();
+
+  const isArabic =
+    path.endsWith("index-ar.html") ||
+    path.endsWith("urban-heat-ar.html") ||
+    path.endsWith("vegetation-buildings-ar.html") ||
+    path.endsWith("population-ar.html") ||
+    path.endsWith("priority-ar.html") ||
+    path.endsWith("statistical-analysis-ar.html") ||
+    path.endsWith("methods-ar.html");
+
+  /* English statistical page language switch */
+
+  if (!isArabic) {
+
+    if (path.endsWith("statistical-analysis.html")) {
+
+      const englishLinks =
+        document.querySelectorAll(".navbar a.nav-link");
+
+      englishLinks.forEach(function(link) {
+
+        const href = link.getAttribute("href") || "";
+        const currentText = link.textContent.trim();
+
+        if (
+          currentText === "العربية" ||
+          href.includes("index-ar")
+        ) {
+          link.setAttribute(
+            "href",
+            "statistical-analysis-ar.html"
+          );
+        }
+
+      });
+
+    }
+
+    return;
+  }
+
+  document.body.classList.add("arabic-page");
+  document.documentElement.setAttribute("lang", "ar");
+  document.documentElement.setAttribute("dir", "rtl");
+
+  const brandTitle = document.querySelector(".navbar-title");
+
+  if (brandTitle) {
+    brandTitle.textContent = "تبريد الرياض";
+  }
+
+  const links = document.querySelectorAll(".navbar a.nav-link");
+
+  links.forEach(function(link) {
+
+    link.classList.remove("active");
+
+    const href = link.getAttribute("href") || "";
+    const currentText = link.textContent.trim();
+
+    if (
+      currentText === "Home" ||
+      href === "./" ||
+      href.endsWith("index.html")
+    ) {
+      link.textContent = "الرئيسية";
+      link.setAttribute("href", "index-ar.html");
+
+      if (path.endsWith("index-ar.html")) {
+        link.classList.add("active");
+      }
+    }
+
+    else if (
+      currentText === "Urban Heat" ||
+      href.includes("urban-heat")
+    ) {
+      link.textContent = "الحرارة الحضرية";
+      link.setAttribute("href", "urban-heat-ar.html");
+
+      if (path.endsWith("urban-heat-ar.html")) {
+        link.classList.add("active");
+      }
+    }
+
+    else if (
+      currentText === "Vegetation & Buildings" ||
+      href.includes("vegetation-buildings")
+    ) {
+      link.textContent = "الغطاء النباتي والمباني";
+      link.setAttribute("href", "vegetation-buildings-ar.html");
+
+      if (path.endsWith("vegetation-buildings-ar.html")) {
+        link.classList.add("active");
+      }
+    }
+
+    else if (
+      currentText === "Population Exposure" ||
+      href.includes("population")
+    ) {
+      link.textContent = "التعرض السكاني";
+      link.setAttribute("href", "population-ar.html");
+
+      if (path.endsWith("population-ar.html")) {
+        link.classList.add("active");
+      }
+    }
+
+    else if (
+      currentText === "AI & Priority Areas" ||
+      href.includes("priority")
+    ) {
+      link.textContent = "الذكاء الاصطناعي ومناطق الأولوية";
+      link.setAttribute("href", "priority-ar.html");
+
+      if (path.endsWith("priority-ar.html")) {
+        link.classList.add("active");
+      }
+    }
+
+    else if (
+      currentText === "Statistical Analysis" ||
+      href.includes("statistical-analysis")
+    ) {
+      link.textContent = "التحليل الإحصائي والمكاني";
+      link.setAttribute(
+        "href",
+        "statistical-analysis-ar.html"
+      );
+
+      if (path.endsWith("statistical-analysis-ar.html")) {
+        link.classList.add("active");
+      }
+    }
+
+    else if (
+      currentText === "Methods & Data" ||
+      href.includes("methods")
+    ) {
+      link.textContent = "المنهجية والبيانات";
+      link.setAttribute("href", "methods-ar.html");
+
+      if (path.endsWith("methods-ar.html")) {
+        link.classList.add("active");
+      }
+    }
+
+    else if (
+      currentText === "العربية" ||
+      href.includes("index-ar")
+    ) {
+      link.textContent = "English";
+
+      if (path.endsWith("urban-heat-ar.html")) {
+        link.setAttribute("href", "urban-heat.html");
+      }
+
+      else if (path.endsWith("vegetation-buildings-ar.html")) {
+        link.setAttribute("href", "vegetation-buildings.html");
+      }
+
+      else if (path.endsWith("population-ar.html")) {
+        link.setAttribute("href", "population.html");
+      }
+
+      else if (path.endsWith("priority-ar.html")) {
+        link.setAttribute("href", "priority.html");
+      }
+
+      else if (path.endsWith("statistical-analysis-ar.html")) {
+        link.setAttribute(
+          "href",
+          "statistical-analysis.html"
+        );
+      }
+
+      else if (path.endsWith("methods-ar.html")) {
+        link.setAttribute("href", "methods.html");
+      }
+
+      else {
+        link.setAttribute("href", "index.html");
+      }
+    }
+
+  });
+
+});
+</script>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

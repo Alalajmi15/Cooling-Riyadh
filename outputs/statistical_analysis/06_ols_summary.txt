@@ -1,0 +1,58 @@
+REGRESSION RESULTS
+------------------
+
+SUMMARY OF OUTPUT: ORDINARY LEAST SQUARES
+------------------------------------------------------------------------------------
+Data set            :     unknown
+Weights matrix      :     unknown
+Dependent Variable  :         LST                Number of Observations:        4700
+Mean dependent var  :     51.1045                Number of Variables   :           4
+S.D. dependent var  :      1.8242                Degrees of Freedom    :        4696
+R-squared           :      0.2212
+Adjusted R-squared  :      0.2207
+Sum squared residual:     12176.6                F-statistic           :    444.7148
+Sigma-square        :       2.593                Prob(F-statistic)     :  2.623e-254
+S.E. of regression  :       1.610                Log likelihood        :   -8906.109
+Sigma-square ML     :       2.591                Akaike info criterion :   17820.218
+S.E of regression ML:      1.6096                Schwarz criterion     :   17846.039
+
+------------------------------------------------------------------------------------
+            Variable     Coefficient       Std.Error     t-Statistic     Probability
+------------------------------------------------------------------------------------
+            CONSTANT        54.06406         0.09088       594.88314         0.00000
+                NDVI       -25.40478         0.81502       -31.17092         0.00000
+ Population_per_1000        -0.44429         0.04084       -10.87816         0.00000
+   Building_Coverage        -0.01461         0.00264        -5.52619         0.00000
+------------------------------------------------------------------------------------
+
+REGRESSION DIAGNOSTICS
+MULTICOLLINEARITY CONDITION NUMBER           9.483
+
+TEST ON NORMALITY OF ERRORS
+TEST                             DF        VALUE           PROB
+Jarque-Bera                       2        771.067           0.0000
+
+DIAGNOSTICS FOR HETEROSKEDASTICITY
+RANDOM COEFFICIENTS
+TEST                             DF        VALUE           PROB
+Breusch-Pagan test                3        777.749           0.0000
+Koenker-Bassett test              3        403.339           0.0000
+
+DIAGNOSTICS FOR SPATIAL DEPENDENCE
+- SARERR -
+TEST                           MI/DF       VALUE           PROB
+Moran's I (error)              0.7664      101.537           0.0000
+Lagrange Multiplier (lag)         1       9263.914           0.0000
+Robust LM (lag)                   1        103.538           0.0000
+Lagrange Multiplier (error)       1      10251.873           0.0000
+Robust LM (error)                 1       1091.496           0.0000
+Lagrange Multiplier (SARMA)       2      10355.410           0.0000
+
+- Spatial Durbin -
+TEST                              DF       VALUE           PROB
+LM test for WX                    3        116.945           0.0000
+Robust LM WX test                 3       1104.903           0.0000
+Lagrange Multiplier (lag)         1       9263.914           0.0000
+Robust LM Lag - SDM               1      10251.873           0.0000
+Joint test for SDM                4      10368.817           0.0000
+================================ END OF REPORT =====================================

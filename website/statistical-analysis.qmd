@@ -1,0 +1,726 @@
+---
+title: "Statistical & Spatial Analysis"
+title-block-banner: false
+toc: false
+page-layout: full
+---
+
+<style>
+.stats-page {
+  max-width: 1200px;
+  width: 92%;
+  margin: 0 auto;
+  padding: 30px 0 60px;
+  color: #103A2B;
+}
+
+.stats-hero {
+  background: #174D38;
+  color: #FAF7F0;
+  padding: 45px 30px;
+  border-bottom: 5px solid #C5A45A;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.stats-hero h1 {
+  color: #FAF7F0;
+  font-family: Georgia, serif;
+  font-size: 2.8rem;
+}
+
+.stats-hero h2 {
+  color: #C5A45A;
+  font-size: 1.3rem;
+}
+
+.stats-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.stats-kpi {
+  background: #FAF7F0;
+  border-top: 4px solid #C5A45A;
+  border-radius: 10px;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+.stats-kpi strong {
+  display: block;
+  font-size: 2.2rem;
+  color: #174D38;
+}
+
+.stats-section {
+  background: #ffffff;
+  border: 1px solid #EAE1CF;
+  border-radius: 12px;
+  padding: 30px;
+  margin: 30px 0;
+  box-shadow: 0 5px 20px rgba(23,77,56,0.05);
+}
+
+.stats-section h2 {
+  color: #174D38;
+  border-bottom: 2px solid #C5A45A;
+  padding-bottom: 14px;
+  font-family: Georgia, serif;
+}
+
+.stats-section p {
+  line-height: 1.85;
+}
+
+.stats-section img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 25px auto;
+  border-radius: 8px;
+}
+
+.stats-note {
+  background: #FAF7F0;
+  border-left: 5px solid #C5A45A;
+  padding: 20px;
+  margin: 22px 0;
+  border-radius: 5px;
+}
+
+.stats-flow {
+  max-width: 850px;
+  margin: 30px auto;
+  text-align: center;
+}
+
+.stats-flow-step {
+  background: #174D38;
+  color: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  border-bottom: 3px solid #C5A45A;
+}
+
+.stats-flow-light {
+  background: #F0E7D4;
+  color: #174D38;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.stats-arrow {
+  color: #C5A45A;
+  font-size: 30px;
+  padding: 5px;
+}
+
+.stats-flow-branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 15px;
+}
+
+.stats-page table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+}
+
+.stats-page th {
+  background: #174D38;
+  color: white;
+  padding: 12px;
+}
+
+.stats-page td {
+  padding: 12px;
+  border-bottom: 1px solid #EAE1CF;
+}
+
+.stats-page tr:nth-child(even) {
+  background: #FAF7F0;
+}
+
+.stats-footer {
+  background: #174D38;
+  color: #FAF7F0;
+  padding: 35px;
+  border-radius: 10px;
+  text-align: center;
+  border-bottom: 5px solid #C5A45A;
+}
+
+.stats-footer h2 {
+  color: #C5A45A;
+}
+
+@media (max-width: 768px) {
+  .stats-section {
+    padding: 18px;
+    overflow-x: auto;
+  }
+
+  .stats-hero h1 {
+    font-size: 2rem;
+  }
+}
+</style>
+
+<div class="stats-page">
+
+<div style="text-align:right; margin-bottom:20px;">
+<a href="statistical-analysis-ar.qmd">العربية</a>
+</div>
+
+<div class="stats-hero">
+
+<h1>Statistical & Spatial Analysis</h1>
+
+<h2>Cooling Riyadh — Research Extension</h2>
+
+<p>
+Understanding spatial relationships, evaluating model performance,
+and assessing the robustness of urban greening priorities.
+</p>
+
+</div>
+
+<div class="stats-kpis">
+
+<div class="stats-kpi">
+<strong>4,700</strong>
+Original Grid Cells
+</div>
+
+<div class="stats-kpi">
+<strong>9</strong>
+Additional Analyses
+</div>
+
+<div class="stats-kpi">
+<strong>100%</strong>
+Original Classification Agreement
+</div>
+
+<div class="stats-kpi">
+<strong>1,196</strong>
+Consistently High-Priority Cells
+</div>
+
+</div>
+
+<section class="stats-section">
+
+## Research Overview
+
+This research extension builds on the original Cooling Riyadh project by introducing additional statistical and spatial analyses.
+
+The objective is to better understand the relationships between surface temperature and urban characteristics, investigate spatial dependence, and evaluate the robustness of the original clustering and greening priority results.
+
+The additional analyses use the existing spatial dataset without replacing the original project methodology or results.
+
+This extension was developed in response to academic feedback encouraging stronger statistical and spatial evaluation.
+
+### Research Workflow
+
+<div class="stats-flow">
+
+<div class="stats-flow-step">
+<strong>Original Spatial Dataset</strong><br>
+4,700 grid cells | 500 m resolution
+</div>
+
+<div class="stats-arrow">↓</div>
+
+<div class="stats-flow-light">
+<strong>Four Urban Indicators</strong><br>
+LST · NDVI · Population · Building Coverage
+</div>
+
+<div class="stats-arrow">↓</div>
+
+<div class="stats-flow-branches">
+
+<div class="stats-flow-step">
+<strong>Exploratory Analysis</strong><br>
+Correlation<br>
+Cluster Evaluation<br>
+Moran's I<br>
+LISA
+</div>
+
+<div class="stats-flow-step">
+<strong>Statistical Modeling</strong><br>
+OLS<br>
+Spatial Lag<br>
+Spatial Error<br>
+GWR
+</div>
+
+<div class="stats-flow-step">
+<strong>Robustness Assessment</strong><br>
+Weight Sensitivity<br>
+Spatial Scale Assessment<br>
+MAUP
+</div>
+
+</div>
+
+<div class="stats-arrow">↓</div>
+
+<div class="stats-flow-light">
+<strong>Integrated Research Findings</strong>
+</div>
+
+<div class="stats-arrow">↓</div>
+
+<div class="stats-flow-step">
+<strong>Urban Planning Implications</strong>
+</div>
+
+</div>
+
+</section>
+
+<section class="stats-section">
+
+## 01 — Correlation Analysis
+
+Pearson correlation was used to examine the direction and strength of linear relationships between the four urban indicators.
+
+All 4,700 grid cells were included, with no excluded observations.
+
+![](assets/statistical/01_correlation_heatmap.png){fig-alt="Pearson correlation matrix for four urban indicators"}
+
+| Relationship | Pearson Correlation |
+|---|---:|
+| LST and NDVI | -0.380 |
+| LST and Population | -0.229 |
+| LST and Building Coverage | -0.096 |
+| NDVI and Population | -0.099 |
+| NDVI and Building Coverage | -0.340 |
+| Population and Building Coverage | 0.693 |
+
+<div class="stats-note">
+
+**Key Finding**
+
+NDVI had the strongest linear association with surface temperature among the three other indicators. Population and building coverage showed the strongest correlation overall.
+
+These relationships describe associations rather than causal effects.
+
+</div>
+
+</section>
+
+<section class="stats-section">
+
+## 02 — Cluster Evaluation
+
+The original five-cluster K-Means solution was evaluated using the Elbow Method and Silhouette Score.
+
+Seven clustering solutions were examined, ranging from two to eight clusters.
+
+![](assets/statistical/02_cluster_evaluation.png){fig-alt="Elbow and silhouette evaluation of K-Means clusters"}
+
+| Number of Clusters | Silhouette Score |
+|---:|---:|
+| 2 | 0.3494 |
+| 3 | 0.3446 |
+| 4 | 0.3665 |
+| 5 | 0.3642 |
+| 6 | 0.2957 |
+| 7 | 0.2979 |
+| 8 | 0.2705 |
+
+<div class="stats-note">
+
+**Why Five Clusters?**
+
+Four clusters achieved the highest silhouette score. However, the five-cluster solution achieved a comparable score, with a difference of only 0.0023.
+
+Five clusters were retained to provide additional urban detail while maintaining similar clustering performance.
+
+The selected solution is a practical analytical choice rather than a uniquely optimal statistical classification.
+
+</div>
+
+</section>
+
+<section class="stats-section">
+
+## 03 — Global Spatial Autocorrelation
+
+Global Moran's I was used to examine whether similar values tend to occur near each other.
+
+Queen contiguity spatial weights and 999 permutations were used. The dataset contained no isolated spatial units.
+
+![](assets/statistical/03_global_morans_i.png){fig-alt="Global Moran's I comparison across four urban indicators"}
+
+| Indicator | Moran's I | Pseudo p-value |
+|---|---:|---:|
+| LST | 0.7951 | 0.001 |
+| Population | 0.7337 | 0.001 |
+| Building Coverage | 0.6146 | 0.001 |
+| NDVI | 0.6071 | 0.001 |
+
+<div class="stats-note">
+
+**Key Finding**
+
+All four indicators exhibited positive spatial autocorrelation. Surface temperature recorded the highest value, indicating that areas with similar temperatures tend to be located near one another.
+
+</div>
+
+</section>
+
+<section class="stats-section">
+
+## 04 — Local Spatial Autocorrelation (LISA)
+
+Local Moran's I identifies spatial clusters and spatial outliers that cannot be located using Global Moran's I alone.
+
+![](assets/statistical/04_lisa_cluster_maps.png){fig-alt="Local spatial cluster maps of Riyadh"}
+
+| Indicator | Locally Significant Cells | Percentage |
+|---|---:|---:|
+| LST | 2,350 | 50.0% |
+| NDVI | 1,402 | 29.8% |
+| Population | 2,830 | 60.2% |
+| Building Coverage | 2,275 | 48.4% |
+
+High-temperature clusters were particularly visible in eastern and southeastern parts of the study area.
+
+<div class="stats-note">
+
+**Interpretation**
+
+The maps provide exploratory evidence of local spatial patterns. Local significance tests used an unadjusted significance level of 0.05 and were not corrected for multiple comparisons.
+
+</div>
+
+</section>
+
+<section class="stats-section">
+
+## 05 — Ordinary Least Squares Regression
+
+OLS regression was used to examine the relationships between surface temperature and vegetation, population, and building coverage.
+
+Surface temperature was the dependent variable. Population was expressed in units of 1,000 people.
+
+![](assets/statistical/05_ols_diagnostics.png){fig-alt="OLS regression diagnostic charts"}
+
+| Metric | Result |
+|---|---:|
+| R-squared | 0.2212 |
+| Adjusted R-squared | 0.2207 |
+| RMSE | 1.6096 °C |
+| MAE | 1.2162 °C |
+| AIC | 17,820.22 |
+| Residual Moran's I | 0.7664 |
+
+### Regression Coefficients
+
+| Variable | Coefficient |
+|---|---:|
+| NDVI | -25.4048 |
+| Population per 1,000 | -0.4443 |
+| Building Coverage | -0.0146 |
+
+Holding the other variables constant, a 0.1 increase in NDVI was associated with an estimated decrease of approximately 2.54 °C in surface temperature.
+
+This estimate should not be interpreted as a causal cooling effect.
+
+### Spatial Residual Patterns
+
+![](assets/statistical/05_ols_residual_map.png){fig-alt="Spatial distribution of OLS residuals"}
+
+<div class="stats-note">
+
+**Model Diagnostics**
+
+VIF values ranged from 1.1781 to 2.2469. The Breusch-Pagan test indicated heteroskedasticity, while Moran's I revealed strong residual spatial autocorrelation.
+
+Conventional OLS statistical inference should therefore be interpreted with caution.
+
+</div>
+
+</section>
+
+<section class="stats-section">
+
+## 06 — Spatial Regression
+
+Spatial Lag and Spatial Error regression models were examined to account for the spatial dependence identified in the OLS residuals.
+
+<div class="stats-flow">
+
+<div class="stats-flow-step">
+<strong>OLS Baseline</strong>
+</div>
+
+<div class="stats-arrow">↓</div>
+
+<div class="stats-flow-light">
+Residual Diagnostics and LM Tests
+</div>
+
+<div class="stats-arrow">↓</div>
+
+<div class="stats-flow-branches">
+
+<div class="stats-flow-step">
+<strong>Spatial Lag Model</strong><br>
+Spatial dependence in the dependent variable
+</div>
+
+<div class="stats-flow-step">
+<strong>Spatial Error Model</strong><br>
+Spatial dependence in the error process
+</div>
+
+</div>
+
+<div class="stats-arrow">↓</div>
+
+<div class="stats-flow-light">
+AIC Comparison and Residual Diagnostics
+</div>
+
+</div>
+
+![](assets/statistical/06_spatial_regression_comparison.png){fig-alt="OLS, Spatial Lag and Spatial Error model comparison"}
+
+| Model | AIC | Residual / Filtered-Error Moran's I |
+|---|---:|---:|
+| OLS | 17,820.22 | 0.7664 |
+| Spatial Lag | 11,635.47 | 0.0259 |
+| Spatial Error | 11,261.96 | -0.0202 |
+
+![](assets/statistical/06_spatial_residual_maps.png){fig-alt="Spatial comparison of residual and filtered-error maps"}
+
+<div class="stats-note">
+
+**Model Selection**
+
+The Spatial Error Model was provisionally preferred among these three models based on AIC and the spatial diagnostics.
+
+Both spatial models substantially reduced spatial dependence, although statistically significant autocorrelation remained.
+
+In-sample error measures are not equivalent to independent predictive accuracy. Residual and fitted-value definitions also differ across model specifications.
+
+</div>
+
+</section>
+
+<section class="stats-section">
+
+## 07 — Geographically Weighted Regression
+
+GWR was used to explore how the estimated relationships between surface temperature and urban characteristics vary geographically.
+
+An adaptive bisquare kernel was applied, with a bandwidth of 49 neighbors selected using AICc.
+
+![](assets/statistical/07_gwr_local_maps.png){fig-alt="GWR local regression coefficients and local R-squared maps"}
+
+### OLS versus GWR
+
+![](assets/statistical/07_gwr_model_comparison.png){fig-alt="OLS and GWR model performance comparison"}
+
+| Metric | OLS | GWR |
+|---|---:|---:|
+| R-squared | 0.2212 | 0.8916 |
+| Adjusted R-squared | 0.2207 | 0.8682 |
+| AIC | 17,820.22 | 10,217.34 |
+| RMSE | 1.6096 | 0.6005 |
+| Residual Moran's I | 0.7664 | 0.0949 |
+
+<div class="stats-note">
+
+**Key Finding**
+
+Allowing regression coefficients to vary geographically substantially improved in-sample model fit.
+
+However, the relatively small bandwidth and extreme local coefficients may indicate local model instability. The coefficients are exploratory estimates rather than evidence of causal or statistically significant local effects.
+
+Spatial cross-validation and local multicollinearity diagnostics would provide further evaluation.
+
+</div>
+
+</section>
+
+<section class="stats-section">
+
+## 08 — Weight Sensitivity Analysis
+
+Five weighting scenarios were examined to assess how greening priorities respond to changes in the relative importance of the four original indicators.
+
+The original priority index was retained without modification.
+
+| Scenario | LST | Low Vegetation | Population | Buildings |
+|---|---:|---:|---:|---:|
+| Original | 35% | 30% | 25% | 10% |
+| Equal Weights | 25% | 25% | 25% | 25% |
+| Heat Focus | 50% | 25% | 15% | 10% |
+| Vegetation Focus | 25% | 50% | 15% | 10% |
+| Population Focus | 25% | 20% | 45% | 10% |
+
+![](assets/statistical/08_sensitivity_comparison.png){fig-alt="Comparison of alternative priority weighting scenarios"}
+
+![](assets/statistical/08_sensitivity_maps.png){fig-alt="Greening priority scenarios and spatial stability maps"}
+
+| Scenario | Rank Correlation | High Priority Retention |
+|---|---:|---:|
+| Equal Weights | 0.9719 | 91.44% |
+| Heat Focus | 0.9119 | 83.88% |
+| Vegetation Focus | 0.9706 | 92.50% |
+| Population Focus | 0.9412 | 84.79% |
+
+<div class="stats-kpis">
+
+<div class="stats-kpi">
+<strong>1,196</strong>
+Consistently High-Priority Cells
+</div>
+
+<div class="stats-kpi">
+<strong>25.45%</strong>
+Share of All Grid Cells
+</div>
+
+<div class="stats-kpi">
+<strong>63.6%</strong>
+Share of Original High-Priority Cells
+</div>
+
+</div>
+
+<div class="stats-note">
+
+**Planning Implications**
+
+A substantial portion of the original greening priorities remained stable under the selected alternative weighting scenarios.
+
+These consistently high-priority cells provide a useful starting point for further assessment.
+
+The analysis does not demonstrate that the original weights are scientifically optimal. Quantile classification maintains the same number of high-priority cells in each scenario.
+
+</div>
+
+</section>
+
+<section class="stats-section">
+
+## 09 — Modifiable Areal Unit Problem (MAUP)
+
+The scale component of MAUP was examined by comparing the original 500 m spatial grid with aggregated spatial units at 1,000 m and 2,000 m.
+
+The original four indicators, population count definition, priority weights, normalization and classification methods were retained.
+
+![](assets/statistical/09_maup_statistical_comparison.png){fig-alt="Statistical comparison across three spatial scales"}
+
+| Indicator | 500 m | 1,000 m | 2,000 m |
+|---|---:|---:|---:|
+| Spatial Units | 4,700 | 1,190 | 331 |
+| LST Standard Deviation | 1.8242 | 1.6780 | 1.5917 |
+| LST-NDVI Correlation | -0.3798 | -0.4120 | -0.4329 |
+| High Priority Retention | 100% | 82.71% | 78.19% |
+| Priority Class Agreement | 100% | 56.11% | 44.70% |
+
+![](assets/statistical/09_maup_priority_maps.png){fig-alt="Greening priority maps at 500, 1000 and 2000 meter spatial scales"}
+
+<div class="stats-note">
+
+**Spatial Scale Implications**
+
+Spatial aggregation reduced temperature variation and changed the statistical relationships and priority classifications.
+
+The 500 m grid was retained because it provides greater spatial detail for planning assessments.
+
+This exploratory assessment examines the scale component of MAUP. Larger units were constructed using original cell centroid locations. Alternative grid origins and finer spatial resolutions were not evaluated.
+
+</div>
+
+</section>
+
+<section class="stats-section">
+
+## Original Project Consistency
+
+The research extension was checked against the original saved project results.
+
+| Verification | Result |
+|---|---|
+| Original Grid Cells | 4,700 |
+| Original Input Variables | Matched |
+| Original Five-Cluster Solution | Preserved |
+| Adjusted Rand Index | 1.000000 |
+| Original Priority Scores | Matched |
+| Priority Classification Agreement | 100% |
+| Original High-Priority Cells | 1,880 |
+
+<div class="stats-note">
+
+**Research Integrity**
+
+The additional statistical and spatial analyses extend the original project. They do not replace its clustering results, priority index, or original spatial dataset.
+
+Agreement between clustering and the priority index is not independent validation because both approaches use the same four input variables.
+
+</div>
+
+</section>
+
+<section class="stats-section">
+
+## Research Limitations
+
+- Land surface temperature does not directly represent air temperature or human thermal comfort.
+- Satellite observations represent selected summer conditions rather than annual temperature patterns.
+- Population data represent estimates rather than official census counts.
+- Statistical associations do not establish causality.
+- LISA results are exploratory because multiple local tests were not adjusted.
+- Regression models may be affected by omitted variables and remaining spatial dependence.
+- GWR coefficients may be sensitive to bandwidth and local multicollinearity.
+- Model performance was evaluated within the study sample.
+- Weight sensitivity analysis covers selected scenarios rather than all possible weights.
+- MAUP assessment evaluates spatial scale rather than alternative zoning configurations.
+- The priority index provides relative rankings rather than definitive intervention thresholds.
+
+</section>
+
+<section class="stats-section">
+
+## Conclusion and Planning Implications
+
+The additional statistical and spatial analyses provide a more detailed understanding of urban heat patterns and their relationships with vegetation, population, and building coverage.
+
+The results highlight the importance of spatial dependence, local geographic conditions, weighting assumptions, and spatial scale when interpreting greening priorities.
+
+The 1,196 consistently high-priority cells provide a useful starting point for further urban cooling and greening assessments.
+
+Cooling Riyadh remains a spatial screening and planning support tool. Further evaluation of land ownership, irrigation, infrastructure, and site conditions is required before implementing specific interventions.
+
+</section>
+
+<div class="stats-footer">
+
+<h2>Cooling Riyadh</h2>
+
+<p>From Spatial Data to Informed Urban Planning</p>
+
+<p>
+Alhaylam Alajmi<br>
+Master of Urban Spatial Analytics<br>
+University of Pennsylvania | 2026
+</p>
+
+</div>
+
+</div>

@@ -1,0 +1,25 @@
+REGRESSION RESULTS
+------------------
+
+SUMMARY OF OUTPUT: ML SPATIAL ERROR (METHOD = LU)
+------------------------------------------------------------------------------------
+Data set            :     unknown
+Weights matrix      :     unknown
+Dependent Variable  :         LST                Number of Observations:        4700
+Mean dependent var  :     51.1045                Number of Variables   :           4
+S.D. dependent var  :      1.8242                Degrees of Freedom    :        4696
+Pseudo R-squared    :      0.2131
+Log likelihood      :  -5626.9798
+Sigma-square ML     :      0.5228                Akaike info criterion :   11261.960
+S.E of regression   :      0.7231                Schwarz criterion     :   11287.781
+
+------------------------------------------------------------------------------------
+            Variable     Coefficient       Std.Error     z-Statistic     Probability
+------------------------------------------------------------------------------------
+            CONSTANT        53.15138         0.15821       335.96438         0.00000
+                NDVI       -16.79615         0.57765       -29.07692         0.00000
+ Population_per_1000        -0.20035         0.03143        -6.37342         0.00000
+   Building_Coverage        -0.02074         0.00163       -12.73492         0.00000
+              lambda         0.92689         0.00628       147.66253         0.00000
+------------------------------------------------------------------------------------
+================================ END OF REPORT =====================================

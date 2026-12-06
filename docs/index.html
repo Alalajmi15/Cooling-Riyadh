@@ -122,6 +122,10 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">AI &amp; Priority Areas</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./statistical-analysis.html"> 
+<span class="menu-text">Statistical Analysis</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./methods.html"> 
 <span class="menu-text">Methods &amp; Data</span></a>
   </li>  
@@ -1140,9 +1144,39 @@ document.addEventListener("DOMContentLoaded", function () {
     path.endsWith("vegetation-buildings-ar.html") ||
     path.endsWith("population-ar.html") ||
     path.endsWith("priority-ar.html") ||
+    path.endsWith("statistical-analysis-ar.html") ||
     path.endsWith("methods-ar.html");
 
-  if (!isArabic) return;
+  /* English statistical page language switch */
+
+  if (!isArabic) {
+
+    if (path.endsWith("statistical-analysis.html")) {
+
+      const englishLinks =
+        document.querySelectorAll(".navbar a.nav-link");
+
+      englishLinks.forEach(function(link) {
+
+        const href = link.getAttribute("href") || "";
+        const currentText = link.textContent.trim();
+
+        if (
+          currentText === "العربية" ||
+          href.includes("index-ar")
+        ) {
+          link.setAttribute(
+            "href",
+            "statistical-analysis-ar.html"
+          );
+        }
+
+      });
+
+    }
+
+    return;
+  }
 
   document.body.classList.add("arabic-page");
   document.documentElement.setAttribute("lang", "ar");
@@ -1225,6 +1259,21 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     else if (
+      currentText === "Statistical Analysis" ||
+      href.includes("statistical-analysis")
+    ) {
+      link.textContent = "التحليل الإحصائي والمكاني";
+      link.setAttribute(
+        "href",
+        "statistical-analysis-ar.html"
+      );
+
+      if (path.endsWith("statistical-analysis-ar.html")) {
+        link.classList.add("active");
+      }
+    }
+
+    else if (
       currentText === "Methods & Data" ||
       href.includes("methods")
     ) {
@@ -1256,6 +1305,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
       else if (path.endsWith("priority-ar.html")) {
         link.setAttribute("href", "priority.html");
+      }
+
+      else if (path.endsWith("statistical-analysis-ar.html")) {
+        link.setAttribute(
+          "href",
+          "statistical-analysis.html"
+        );
       }
 
       else if (path.endsWith("methods-ar.html")) {

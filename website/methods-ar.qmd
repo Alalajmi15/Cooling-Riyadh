@@ -1,527 +1,1380 @@
 ---
 title: "المنهجية والبيانات"
 page-layout: full
+toc: false
 lang: ar
 dir: rtl
 ---
 
+```{python}
+#| echo: false
+#| output: asis
+
+from pathlib import Path
+import re
+
+english_page = Path("methods.qmd").read_text(encoding="utf-8-sig")
+shared_style = re.search(r"<style>.*?</style>", english_page, re.DOTALL)
+
+if shared_style:
+    print(shared_style.group(0))
+else:
+    raise ValueError("Methods page stylesheet was not found.")
+```
+
 <style>
-
-html,
-body {
-  direction: rtl;
-}
-
-body {
-  text-align: right;
-}
 
 .quarto-title-block,
 #title-block-header {
   display: none !important;
 }
 
-.ar-page {
-  width: min(1180px, 94vw);
-  margin: 0 auto 3rem auto;
+.methods-page {
+  position: relative;
+  left: auto;
+  right: auto;
+  transform: none;
+  margin: 0 auto;
+  direction: rtl;
+  text-align: right;
+  font-family: "Tahoma", "Arial", sans-serif;
 }
 
-.ar-title {
-  text-align: center;
-  color: #174D38;
-  font-family: "Tahoma", "Arial", sans-serif;
-  font-size: 2.7rem;
-  font-weight: 700;
-  margin: 2rem 0 1rem 0;
-}
-
-.ar-intro {
-  width: min(940px, 92vw);
-  margin: 0 auto 2.2rem auto;
-  text-align: center;
-  color: #3A3A3A;
-  font-family: "Tahoma", "Arial", sans-serif;
-  font-size: 1.05rem;
+.methods-page p,
+.methods-page li {
   line-height: 2;
 }
 
-.ar-section-title {
-  color: #174D38;
-  font-family: "Tahoma", "Arial", sans-serif;
-  font-size: 1.7rem;
-  font-weight: 700;
-  margin: 2.2rem 0 0.9rem 0;
+.methods-hero,
+.methods-footer,
+.methods-flow,
+.methods-kpi,
+.methods-weight,
+.methods-map-card {
+  text-align: center;
 }
 
-.ar-text {
-  color: #3A3A3A;
-  font-family: "Tahoma", "Arial", sans-serif;
-  font-size: 1rem;
-  line-height: 2;
+.methods-note {
+  border-left: none;
+  border-right: 5px solid #C5A45A;
 }
 
-.source-grid,
-.tools-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin: 1.4rem 0 2rem 0;
+.methods-formula {
+  direction: ltr;
+  text-align: center;
 }
 
-.source-card,
-.tool-card {
-  background: #FAF7F0;
-  border: 1px solid #E3D6B8;
-  border-radius: 14px;
-  padding: 1.25rem;
+.methods-kpi strong,
+.methods-weight strong {
+  direction: ltr;
 }
 
-.source-card h3,
-.tool-card h3 {
-  color: #174D38;
-  margin: 0 0 0.65rem 0;
-  font-size: 1.1rem;
+.methods-section-number {
+  letter-spacing: 0;
 }
 
-.source-card p,
-.tool-card p,
-.tool-card li {
-  color: #4A4A4A;
-  line-height: 1.9;
-}
-
-.tool-card ul {
-  margin: 0;
-  padding-right: 1.2rem;
+.methods-page ul {
+  padding-right: 1.5rem;
   padding-left: 0;
 }
 
-.tool-card li {
-  margin-bottom: 0.7rem;
+.methods-page table {
+  direction: rtl;
 }
 
-.workflow {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-  margin: 1.4rem 0 2rem 0;
-}
-
-.workflow-step {
-  background: #FFFFFF;
-  border: 1px solid #DDD3BF;
-  border-radius: 12px;
-  padding: 1rem;
-  text-align: center;
-}
-
-.workflow-number {
-  display: block;
-  color: #C5A45A;
-  font-size: 1.35rem;
-  font-weight: 700;
-  margin-bottom: 0.35rem;
-}
-
-.workflow-label {
-  display: block;
-  color: #174D38;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  font-weight: 600;
-}
-
-.method-box {
-  background: #FAF7F0;
-  border-right: 4px solid #174D38;
-  border-radius: 12px;
-  padding: 1.2rem 1.3rem;
-  margin: 1.1rem 0;
-}
-
-.method-box h3 {
-  color: #174D38;
-  margin: 0 0 0.5rem 0;
-  font-size: 1.1rem;
-}
-
-.method-box p {
-  color: #3A3A3A;
-  line-height: 1.9;
-  margin: 0;
-}
-
-.weight-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin: 1.3rem 0 2rem 0;
-}
-
-.weight-card {
-  background: #FFFFFF;
-  border: 1px solid #E3D6B8;
-  border-radius: 12px;
-  padding: 1rem;
-  text-align: center;
-}
-
-.weight-value {
-  display: block;
-  color: #B8452A;
-  font-size: 1.55rem;
-  font-weight: 700;
-  margin-bottom: 0.25rem;
-}
-
-.weight-label {
-  color: #65766D;
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
-.limitations {
-  background: #F5F7F6;
-  border-right: 4px solid #C5A45A;
-  border-radius: 12px;
-  padding: 1.3rem 1.4rem;
-  margin: 1.4rem 0 2rem 0;
-  color: #3A3A3A;
-  line-height: 2;
-}
-
-@media (max-width: 1000px) {
-
-  .workflow {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .weight-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 800px) {
-
-  .source-grid,
-  .tools-grid,
-  .workflow,
-  .weight-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .ar-title {
-    font-size: 2.2rem;
-  }
+.methods-page th,
+.methods-page td {
+  text-align: right;
 }
 
 </style>
 
+::: {.methods-page}
 
-<div class="ar-page">
-
-<div class="ar-title">
-المنهجية والبيانات
+<div style="text-align:left; margin-bottom:18px;">
+<a href="methods.html">English</a>
 </div>
 
-<div class="ar-intro">
+<div class="methods-hero">
 
-يعتمد مشروع <strong>تبريد الرياض</strong> على دمج عدة مصادر للبيانات الجغرافية
-ضمن إطار مكاني موحد لدراسة الحرارة الحضرية، والغطاء النباتي، والبيئة المبنية،
-والتعرض السكاني.
+<h1>المنهجية والبيانات</h1>
 
-تم إجراء التحليل باستخدام شبكة منتظمة بحجم
-<strong>500 × 500 متر</strong>
-لتسهيل المقارنة بين جميع المتغيرات على نفس الوحدة المكانية.
+<h2>من البيانات الأولية إلى دعم التخطيط الحضري</h2>
+
+<p>
+يدمج مشروع تبريد الرياض صور الأقمار الصناعية والتقديرات السكانية
+وبصمات المباني والتعلم الآلي ضمن شبكة تحليل مكانية موحدة
+بدقة 500 متر.
+</p>
+
+<p>
+تجمع المنهجية بين معالجة البيانات الجغرافية والتعلم الآلي غير الموجه
+والتقييم المكاني المرجح والتحليل الإحصائي، لدعم فهم الحرارة الحضرية
+وتحديد أولويات التشجير في مدينة الرياض.
+</p>
 
 </div>
 
+<div class="methods-kpis">
 
-<div class="ar-section-title">
-مصادر البيانات
+<div class="methods-kpi">
+<strong>4</strong>
+<span>مصادر رئيسية للبيانات</span>
 </div>
 
-<div class="source-grid">
+<div class="methods-kpi">
+<strong>500 m</strong>
+<span>دقة التحليل المكاني</span>
+</div>
 
-<div class="source-card">
+<div class="methods-kpi">
+<strong>4,700</strong>
+<span>خلية مكانية صالحة للتحليل</span>
+</div>
+
+<div class="methods-kpi">
+<strong>9</strong>
+<span>تحليلات إحصائية إضافية</span>
+</div>
+
+</div>
+
+::: {.methods-section}
+
+<div class="methods-section-number">01 / البيانات</div>
+
+## مصادر البيانات
+
+تم استخدام أربعة مصادر رئيسية للبيانات لدراسة الخصائص الحرارية
+والبيئية والسكانية والعمرانية لمدينة الرياض.
+
+<div class="methods-grid-two">
+
+<div class="methods-card">
+
+<span class="methods-source">الاستشعار عن بعد</span>
+
 <h3>Landsat Collection 2 Level-2</h3>
+
 <p>
-استخدمت صور Landsat لاشتقاق حرارة سطح الأرض
-<strong>LST</strong>
-ومؤشر الغطاء النباتي
-<strong>NDVI</strong>.
+استخدمت صور الأقمار الصناعية لاشتقاق حرارة سطح الأرض (LST)
+ومؤشر الغطاء النباتي (NDVI).
 </p>
+
+<p>
+<strong>تاريخ الالتقاط:</strong> 25–26 أغسطس 2026.<br>
+<strong>دقة الفسيفساء المكانية:</strong> 30 مترًا.<br>
+<strong>المصدر:</strong> هيئة المسح الجيولوجي الأمريكية USGS.
+</p>
+
 </div>
 
-<div class="source-card">
-<h3>WorldPop</h3>
+<div class="methods-card">
+
+<span class="methods-source">السكان</span>
+
+<h3>WorldPop 2026</h3>
+
 <p>
-استخدمت بيانات WorldPop لتقدير التوزيع المكاني للسكان
-وتجميع عدد السكان داخل خلايا شبكة التحليل.
+استخدمت البيانات لتقدير التوزيع المكاني للسكان داخل الرياض،
+وتجميع عدد السكان التقديري ضمن خلايا شبكة التحليل.
 </p>
+
+<p>
+<strong>السنة المرجعية:</strong> 2026.<br>
+<strong>المؤشر:</strong> عدد السكان التقديري.<br>
+<strong>المصدر:</strong> WorldPop.
+</p>
+
 </div>
 
-<div class="source-card">
+<div class="methods-card">
+
+<span class="methods-source">البيئة المبنية</span>
+
 <h3>Microsoft Building Footprints</h3>
+
 <p>
-استخدمت بصمات المباني لحساب عدد المباني،
-وإجمالي مساحة البصمات، ونسبة تغطية المباني داخل كل خلية.
+تمت معالجة بصمات المباني لحساب عدد المباني وإجمالي مساحة
+البصمات ونسبة تغطية المباني داخل كل خلية مكانية.
 </p>
+
+<p>
+<strong>نوع البيانات:</strong> مضلعات مكانية.<br>
+<strong>المؤشر:</strong> نسبة تغطية المباني.<br>
+<strong>المصدر:</strong> Microsoft.
+</p>
+
 </div>
 
-<div class="source-card">
+<div class="methods-card">
+
+<span class="methods-source">منطقة الدراسة</span>
+
 <h3>GHS Urban Centre Database</h3>
+
 <p>
-استخدمت قاعدة بيانات المراكز الحضرية العالمية
-لتحديد حدود منطقة الدراسة الحضرية لمدينة الرياض.
+تم استخراج الحدود الحضرية لمدينة الرياض من قاعدة بيانات
+المراكز الحضرية العالمية التابعة لبرنامج Copernicus.
 </p>
-</div>
 
-</div>
-
-
-<div class="ar-section-title">
-سير العمل التحليلي
-</div>
-
-<div class="workflow">
-
-<div class="workflow-step">
-<span class="workflow-number">1</span>
-<span class="workflow-label">جمع البيانات</span>
-</div>
-
-<div class="workflow-step">
-<span class="workflow-number">2</span>
-<span class="workflow-label">المعالجة المكانية</span>
-</div>
-
-<div class="workflow-step">
-<span class="workflow-number">3</span>
-<span class="workflow-label">التجميع على شبكة 500 م</span>
-</div>
-
-<div class="workflow-step">
-<span class="workflow-number">4</span>
-<span class="workflow-label">التعلم الآلي وتحليل الأولوية</span>
-</div>
-
-<div class="workflow-step">
-<span class="workflow-number">5</span>
-<span class="workflow-label">الخرائط والتفسير</span>
-</div>
-
-</div>
-
-
-<div class="ar-section-title">
-معالجة بيانات Landsat
-</div>
-
-<div class="method-box">
-<h3>حرارة سطح الأرض LST</h3>
 <p>
-تم استخدام منتج حرارة السطح من Landsat Collection 2 Level-2
-وتحويل القيم إلى درجات مئوية،
-ثم تلخيص القيم داخل خلايا شبكة التحليل.
+<strong>الإصدار:</strong> GHS-UCDB R2024A.<br>
+<strong>الغرض:</strong> تحديد حدود منطقة الدراسة.<br>
+<strong>المصدر:</strong> مركز البحوث المشترك للمفوضية الأوروبية.
 </p>
+
 </div>
 
-<div class="method-box">
-<h3>مؤشر NDVI</h3>
+</div>
+
+### التوزيع المكاني للمؤشرات الأربعة
+
+<div class="methods-grid-four">
+
+<div class="methods-map-card">
+<img src="assets/images/maps/Riyadh_LST_Map.png"
+alt="التوزيع المكاني لحرارة سطح الأرض في الرياض">
+<h3>حرارة سطح الأرض</h3>
+<p>الظروف الحرارية</p>
+</div>
+
+<div class="methods-map-card">
+<img src="assets/images/maps/Riyadh_NDVI_Map.png"
+alt="التوزيع المكاني للغطاء النباتي في الرياض">
+<h3>الغطاء النباتي</h3>
+<p>NDVI</p>
+</div>
+
+<div class="methods-map-card">
+<img src="assets/images/maps/Riyadh_Population_Exposure_Map.png"
+alt="التوزيع المكاني للسكان في الرياض">
+<h3>السكان</h3>
+<p>عدد السكان التقديري</p>
+</div>
+
+<div class="methods-map-card">
+<img src="assets/images/maps/Riyadh_Building_Coverage_Map.png"
+alt="نسبة تغطية المباني في الرياض">
+<h3>تغطية المباني</h3>
+<p>البيئة المبنية</p>
+</div>
+
+</div>
+
+<div class="methods-note">
+
+تحدد الحدود الحضرية النطاق الجغرافي للدراسة، بينما توفر مصادر
+البيانات الأخرى المؤشرات الأربعة المستخدمة في التجميع وحساب الأولوية.
+
+</div>
+
+:::
+
+::: {.methods-section}
+
+<div class="methods-section-number">02 / الإطار المكاني</div>
+
+## منطقة الدراسة ووحدة التحليل المكاني
+
+تمت معالجة البيانات المكانية ضمن الحدود الحضرية لمدينة الرياض،
+باستخدام نظام إحداثيات مسقط وشبكة تحليل مكانية موحدة.
+
+<div class="methods-grid-two">
+
+<div class="methods-card">
+
+<h3>نظام الإحداثيات</h3>
+
 <p>
-تم حساب مؤشر NDVI باستخدام النطاقات الطيفية الحمراء
-وتحت الحمراء القريبة،
-ثم تلخيص متوسط المؤشر داخل كل خلية.
+<strong>UTM Zone 38N</strong><br>
+EPSG:32638
 </p>
-</div>
 
-
-<div class="ar-section-title">
-شبكة التحليل المكانية
-</div>
-
-<div class="ar-text">
-
-تم إنشاء شبكة منتظمة بحجم
-<strong>500 متر × 500 متر</strong>
-لتكون الوحدة الأساسية للتحليل.
-
-لكل خلية تم حساب أو تجميع متغيرات رئيسية تشمل:
-
-- متوسط حرارة سطح الأرض
-- متوسط NDVI
-- عدد السكان التقديري
-- نسبة تغطية المباني
-- عدد المباني
-
-بعد إزالة الخلايا التي لا تحتوي على بيانات صالحة،
-احتوى التحليل النهائي على حوالي
-<strong>4,700 خلية</strong>.
-
-</div>
-
-
-<div class="ar-section-title">
-التعلم الآلي: K-Means
-</div>
-
-<div class="method-box">
-<h3>المتغيرات المستخدمة</h3>
 <p>
-تم استخدام أربعة متغيرات في نموذج K-Means:
-حرارة سطح الأرض، NDVI، عدد السكان، ونسبة تغطية المباني.
-تم توحيد المتغيرات باستخدام StandardScaler قبل التجميع
-حتى لا يسيطر متغير بسبب اختلاف وحدات القياس.
+تم استخدام نظام إحداثيات مسقط بوحدة المتر لدعم إنشاء الشبكة
+وحساب المساحات والعمليات المكانية.
 </p>
+
 </div>
 
-<div class="method-box">
-<h3>عدد المجموعات</h3>
+<div class="methods-card">
+
+<h3>شبكة التحليل المكانية</h3>
+
 <p>
-بعد تقييم عدة حلول للتجميع،
-تم اختيار نموذج يحتوي على
-<strong>5 مجموعات</strong>
-تمثل أنماطًا حضرية مختلفة داخل الرياض.
+<strong>500 × 500 متر</strong><br>
+4,700 خلية مكانية صالحة للتحليل.
 </p>
-</div>
 
+<p>
+توفر الشبكة وحدة مكانية مشتركة لدمج البيانات النقطية والمتجهة
+وإجراء المقارنات بين المؤشرات.
+</p>
 
-<div class="ar-section-title">
-منهجية حساب الأولوية
-</div>
-
-<div class="ar-text">
-
-تم إنشاء مؤشر مستقل للأولوية باستخدام أربعة مكونات.
-هذه الأوزان تم تحديدها كجزء من تصميم التحليل
-وليست ناتجة عن تعلم آلي أو تقدير إحصائي.
-
-</div>
-
-<div class="weight-grid">
-
-<div class="weight-card">
-<span class="weight-value">35%</span>
-<span class="weight-label">حرارة سطح الأرض</span>
-</div>
-
-<div class="weight-card">
-<span class="weight-value">30%</span>
-<span class="weight-label">انخفاض الغطاء النباتي</span>
-</div>
-
-<div class="weight-card">
-<span class="weight-value">25%</span>
-<span class="weight-label">التعرض السكاني</span>
-</div>
-
-<div class="weight-card">
-<span class="weight-value">10%</span>
-<span class="weight-label">تغطية المباني</span>
 </div>
 
 </div>
 
+<div class="methods-flow">
 
-<div class="ar-section-title">
-التحليل المدعوم بالذكاء الاصطناعي
+<div class="methods-node">
+<strong>الحدود الحضرية لمدينة الرياض</strong>
+GHS-UCDB R2024A
 </div>
 
-<div class="ar-text">
+<div class="methods-arrow">↓</div>
 
-بعد إنشاء مجموعات K-Means وحساب مؤشر الأولوية بصورة مستقلة،
-تمت مقارنة نتائج المجموعات مع مستويات الأولوية.
+<div class="methods-node-light">
+<strong>نظام الإحداثيات المسقط</strong>
+UTM Zone 38N — EPSG:32638
+</div>
 
-الهدف من هذه الخطوة هو تفسير أنواع البيئات الحضرية
-التي ترتبط بشكل أكبر بالمناطق ذات الأولوية المرتفعة،
-وليس استخدام K-Means لإنتاج درجة الأولوية نفسها.
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node">
+<strong>شبكة التحليل بدقة 500 متر</strong>
+وحدات مكانية موحدة لدمج البيانات
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node-light">
+<strong>4,700 خلية مكانية صالحة</strong>
+قاعدة البيانات المكانية المتكاملة
+</div>
 
 </div>
 
+<div class="methods-note">
 
-<div class="ar-section-title">
-الأدوات المستخدمة
-</div>
-
-<div class="ar-text">
-
-تم تنفيذ المشروع باستخدام مجموعة من أدوات التحليل الجغرافي،
-وعلوم البيانات، والتعلم الآلي، والخرائط التفاعلية، وتطوير الموقع.
+تمثل دقة 500 متر الحجم الاسمي للشبكة. وقد تكون المساحات الفعلية
+للخلايا الواقعة على حدود منطقة الدراسة أصغر نتيجة عملية القص المكاني.
 
 </div>
 
-<div class="tools-grid">
+:::
 
-<div class="tool-card">
+::: {.methods-section}
+
+<div class="methods-section-number">03 / معالجة البيانات</div>
+
+## إعداد البيانات الجغرافية
+
+تمت معالجة كل مصدر وفقًا لطبيعة بياناته المكانية قبل دمج
+المؤشرات ضمن شبكة التحليل المشتركة.
+
+<div class="methods-flow">
+
+<div class="methods-node">
+<strong>جمع البيانات الأولية</strong>
+Landsat · WorldPop · Microsoft Building Footprints · GHS-UCDB
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node-light">
+<strong>المعالجة المكانية</strong>
+فحص الجودة · إعداد الإحداثيات · القص حسب حدود الدراسة
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-branches-three">
+
+<div class="methods-branch">
+
+<div class="methods-branch-label">صور الأقمار الصناعية</div>
+
+<div class="methods-node">
+استبعاد السحب وظلالها
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node-light">
+حساب LST وNDVI
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node">
+دمج الصور بدقة 30 مترًا وحساب المتوسط داخل الخلايا
+</div>
+
+</div>
+
+<div class="methods-branch">
+
+<div class="methods-branch-label">بيانات السكان</div>
+
+<div class="methods-node">
+بيانات WorldPop النقطية
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node-light">
+المواءمة والقص المكاني
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node">
+تجميع عدد السكان داخل الخلايا
+</div>
+
+</div>
+
+<div class="methods-branch">
+
+<div class="methods-branch-label">بيانات المباني</div>
+
+<div class="methods-node">
+مضلعات بصمات المباني
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node-light">
+التقاطع المكاني مع الشبكة
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node">
+حساب مساحة ونسبة تغطية المباني
+</div>
+
+</div>
+
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node">
+<strong>قاعدة البيانات المكانية المتكاملة</strong>
+متوسط الحرارة · متوسط NDVI · السكان · تغطية المباني
+</div>
+
+</div>
+
+### تعريف المؤشرات المستخدمة
+
+| المؤشر | طريقة التجميع المكاني | وحدة القياس |
+|---|---|---|
+| متوسط حرارة الأسطح | متوسط قيم البكسلات الصالحة | درجة مئوية |
+| متوسط NDVI | متوسط قيم البكسلات الصالحة | مؤشر بلا وحدة |
+| السكان | مجموع السكان التقديري | عدد الأشخاص |
+| تغطية المباني | مساحة البصمات مقسومة على مساحة الخلية | نسبة مئوية |
+
+:::
+
+::: {.methods-section}
+
+<div class="methods-section-number">04 / حساب المؤشرات</div>
+
+## المؤشرات البيئية والعمرانية
+
+### حرارة سطح الأرض (LST)
+
+تم استخدام منتج حرارة سطح الأرض من Landsat Collection 2 Level-2،
+وتطبيق معاملات التحويل لتحويل القيم من كلفن إلى درجات مئوية.
+
+::: {.methods-formula}
+
+$$
+LST_{^\circ C}
+=
+(DN_{ST} \times 0.00341802)
++149.0-273.15
+$$
+
+:::
+
+تم استخدام نطاق QA_PIXEL لاستبعاد السحب وظلال السحب
+والمشاهدات غير الصالحة.
+
+بعد ذلك تم دمج القيم الصالحة من المشهدين الفضائيين،
+وحساب متوسط حرارة سطح الأرض لكل خلية باستخدام الإحصاءات
+المكانية المناطقية (Zonal Statistics).
+
+### مؤشر الغطاء النباتي (NDVI)
+
+تم حساب مؤشر الغطاء النباتي باستخدام نطاق الأشعة الحمراء
+ونطاق الأشعة تحت الحمراء القريبة بعد تطبيق معاملات تحويل
+الانعكاس السطحي.
+
+::: {.methods-formula}
+
+$$
+NDVI =
+\frac{NIR-Red}{NIR+Red}
+$$
+
+:::
+
+| النطاق الطيفي | نطاق Landsat |
+|---|---|
+| الأشعة الحمراء | Band 4 |
+| الأشعة تحت الحمراء القريبة | Band 5 |
+| حرارة سطح الأرض | Band 10 |
+
+### التعرض السكاني
+
+تم تجميع قيم السكان من بيانات WorldPop داخل خلايا شبكة التحليل.
+
+::: {.methods-formula}
+
+$$
+Population_i=\sum_{p \in i}Population_p
+$$
+
+:::
+
+يمثل هذا المؤشر عدد السكان التقديري وليس الكثافة السكانية،
+ولا يمثل قياسًا مباشرًا لتعرض الأفراد للحرارة.
+
+### نسبة تغطية المباني
+
+تم إجراء التقاطع المكاني بين بصمات المباني وشبكة التحليل
+لحساب مساحة بصمات المباني داخل كل خلية.
+
+::: {.methods-formula}
+
+$$
+BuildingCoverage_i =
+\frac{BuildingFootprintArea_i}{GridCellArea_i}
+\times 100
+$$
+
+:::
+
+يمثل المؤشر النسبة المئوية من مساحة الخلية المغطاة
+ببصمات المباني المسجلة في البيانات.
+
+<div class="methods-note">
+
+تصف المؤشرات الأربعة جوانب مختلفة ومتكاملة من البيئة الحضرية،
+ولكنها لا تقيس بشكل مباشر الراحة الحرارية للإنسان أو ارتفاع
+المباني أو الغطاء الشجري الفردي.
+
+</div>
+
+:::
+
+::: {.methods-section}
+
+<div class="methods-section-number">05 / المنهجية البحثية</div>
+
+## الإطار العام للمنهجية البحثية
+
+يعتمد المشروع على مسارين تحليليين منفصلين:
+
+- التجميع باستخدام K-Means لتحديد الأنماط الحضرية المتشابهة.
+- حساب مؤشر مرجح لتحديد مستويات الأولوية النسبية للتشجير.
+
+يستخدم المساران المؤشرات المكانية الأربعة نفسها،
+ثم تتم مقارنة مخرجاتهما لدعم تفسير النتائج.
+
+<div class="methods-flow">
+
+<div class="methods-node">
+<strong>إعداد البيانات المكانية</strong>
+شبكة بدقة 500 متر · 4,700 خلية مكانية
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node-light">
+<strong>المؤشرات العمرانية والبيئية الأربعة</strong>
+الحرارة · الغطاء النباتي · السكان · تغطية المباني
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-branches">
+
+<div class="methods-branch">
+
+<div class="methods-branch-label">المسار الأول — التعلم الآلي</div>
+
+<div class="methods-node">
+<strong>StandardScaler</strong>
+توحيد مقاييس المؤشرات
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node">
+<strong>K-Means</strong>
+التعلم الآلي غير الموجه
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node-light">
+<strong>خمسة أنماط حضرية</strong>
+تفسير الخصائص العمرانية المتكررة
+</div>
+
+</div>
+
+<div class="methods-branch">
+
+<div class="methods-branch-label">المسار الثاني — حساب الأولوية</div>
+
+<div class="methods-node-gold">
+<strong>MinMaxScaler</strong>
+تطبيع المؤشرات بين صفر وواحد
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node-gold">
+<strong>مؤشر الأولوية المرجح</strong>
+عكس مؤشر NDVI وتطبيق الأوزان
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node-light">
+<strong>خمسة مستويات نسبية للأولوية</strong>
+التصنيف باستخدام الشرائح الكمية
+</div>
+
+</div>
+
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node">
+<strong>مقارنة نتائج التجميع والأولوية</strong>
+تفسير أولويات التشجير بدعم التعلم الآلي
+</div>
+
+</div>
+
+<div class="methods-note">
+
+لا تقوم خوارزمية K-Means بحساب درجة الأولوية،
+كما أن مؤشر الأولوية لا يحدد المجموعات العمرانية.
+
+يمثل المساران طريقتين تحليليتين منفصلتين تستخدمان
+المدخلات نفسها. ولذلك فإن الاتفاق بين نتائجهما يدعم
+التفسير، ولا يمثل تحققًا مستقلًا من صحة النتائج.
+
+</div>
+
+:::
+
+::: {.methods-section}
+
+<div class="methods-section-number">06 / التعلم الآلي</div>
+
+## التجميع باستخدام K-Means
+
+تم تطبيق خوارزمية K-Means على المؤشرات الأربعة بعد توحيدها،
+لتحديد الخلايا المكانية التي تتشابه في خصائصها العمرانية والبيئية.
+
+### توحيد مقاييس المؤشرات
+
+::: {.methods-formula}
+
+$$
+z=\frac{x-\mu}{\sigma}
+$$
+
+:::
+
+تم استخدام StandardScaler بسبب اختلاف وحدات القياس
+والنطاقات العددية للمؤشرات الأربعة.
+
+### سير عمل التعلم الآلي
+
+<div class="methods-flow">
+
+<div class="methods-grid-four">
+
+<div class="methods-node-light">
+متوسط الحرارة
+</div>
+
+<div class="methods-node-light">
+متوسط NDVI
+</div>
+
+<div class="methods-node-light">
+السكان
+</div>
+
+<div class="methods-node-light">
+تغطية المباني
+</div>
+
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node">
+<strong>StandardScaler</strong>
+توحيد مقاييس المتغيرات
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node-light">
+<strong>تقييم حلول التجميع</strong>
+Elbow Method · Silhouette Score
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node">
+<strong>K-Means Clustering</strong>
+5 clusters · random_state = 42 · n_init = 20
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node-light">
+<strong>تفسير الأنماط الحضرية</strong>
+مقارنة متوسط خصائص المجموعات
+</div>
+
+</div>
+
+### اختيار عدد المجموعات
+
+<div class="methods-chart">
+
+<img src="assets/statistical/02_cluster_evaluation.png"
+alt="تقييم عدد المجموعات باستخدام طريقة الكوع ومعامل Silhouette">
+
+<div class="methods-chart-caption">
+تقييم حلول التجميع لعدد مجموعات يتراوح بين 2 و8.
+</div>
+
+</div>
+
+تم الاحتفاظ بخمس مجموعات في التحليل الأصلي بناءً على
+نمط التباين داخل المجموعات وإمكانية تفسير النتائج.
+
+أظهر تقييم Silhouette الإضافي أن أربع مجموعات حققت
+أعلى قيمة بلغت 0.3665، بينما حققت خمس مجموعات
+قيمة قريبة بلغت 0.3642.
+
+تم الاحتفاظ بالمجموعات الخمس للمحافظة على التفاصيل العمرانية
+الإضافية دون انخفاض كبير في جودة التجميع.
+
+### الأنماط الحضرية النهائية
+
+<div class="methods-grid-two">
+
+<div class="methods-map-card">
+
+<img src="assets/images/maps/Riyadh_AI_Clusters_Map.png"
+alt="التوزيع المكاني للأنماط الحضرية الخمسة في الرياض">
+
+<h3>التوزيع المكاني للأنماط الحضرية</h3>
+
+</div>
+
+<div class="methods-card">
+
+<h3>الأنماط الحضرية الخمسة</h3>
+
+<ul>
+<li>مناطق حارة كثيفة البناء.</li>
+<li>مناطق حضرية كثيفة السكان.</li>
+<li>مناطق طرفية حارة منخفضة الكثافة.</li>
+<li>مناطق أكثر خضرة وأقل حرارة.</li>
+<li>مناطق أقل حرارة وكثافة.</li>
+</ul>
+
+<p>
+تعبر المجموعات عن أنماط متكررة من المؤشرات الأربعة،
+ولا تمثل تصنيفات إدارية أو تصنيفات رسمية لاستخدامات الأراضي.
+</p>
+
+</div>
+
+</div>
+
+:::
+
+::: {.methods-section}
+
+<div class="methods-section-number">07 / حساب الأولوية</div>
+
+## مؤشر أولوية التشجير المرجح
+
+تم إنشاء مؤشر مستقل للأولوية باستخدام المؤشرات المكانية الأربعة.
+
+### تطبيع المؤشرات
+
+::: {.methods-formula}
+
+$$
+X_{norm}=
+\frac{X-X_{min}}{X_{max}-X_{min}}
+$$
+
+$$
+LowVegetation=1-NDVI_{norm}
+$$
+
+:::
+
+تم استخدام MinMaxScaler لتطبيع المؤشرات بين صفر وواحد،
+ثم عكس قيم NDVI المطبعة حتى تحصل المناطق ذات الغطاء النباتي
+الأقل على درجات أولوية أعلى.
+
+### الأوزان المستخدمة
+
+<div class="methods-grid-four">
+
+<div class="methods-weight">
+<strong>35%</strong>
+<span>حرارة سطح الأرض</span>
+</div>
+
+<div class="methods-weight">
+<strong>30%</strong>
+<span>انخفاض الغطاء النباتي</span>
+</div>
+
+<div class="methods-weight">
+<strong>25%</strong>
+<span>التعرض السكاني</span>
+</div>
+
+<div class="methods-weight">
+<strong>10%</strong>
+<span>تغطية المباني</span>
+</div>
+
+</div>
+
+<div class="methods-chart">
+
+<img src="assets/images/maps/Riyadh_Priority_Weights_Chart.png"
+alt="الأوزان المستخدمة لحساب مؤشر أولوية التشجير">
+
+<div class="methods-chart-caption">
+الأوزان المحددة من الباحث والمستخدمة في مؤشر الأولوية الأصلي.
+</div>
+
+</div>
+
+### معادلة مؤشر الأولوية
+
+::: {.methods-formula}
+
+$$
+P_i =
+0.35L_i+
+0.30V_i+
+0.25N_i+
+0.10B_i
+$$
+
+:::
+
+حيث إن:
+
+- $L_i$ يمثل حرارة سطح الأرض بعد التطبيع.
+- $V_i$ يمثل مؤشر NDVI بعد التطبيع والعكس.
+- $N_i$ يمثل عدد السكان بعد التطبيع.
+- $B_i$ يمثل نسبة تغطية المباني بعد التطبيع.
+
+### سير عمل حساب الأولوية
+
+<div class="methods-flow">
+
+<div class="methods-node">
+<strong>المؤشرات المكانية الأربعة</strong>
+القيم الأصلية لكل خلية
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node-light">
+<strong>MinMaxScaler</strong>
+تطبيع المؤشرات بين صفر وواحد
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node-light">
+<strong>عكس مؤشر NDVI</strong>
+القيم الأعلى تعبر عن انخفاض الغطاء النباتي
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node-gold">
+<strong>تطبيق الأوزان المحددة من الباحث</strong>
+35% · 30% · 25% · 10%
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node">
+<strong>حساب مؤشر الأولوية المرجح</strong>
+حساب الدرجة النهائية لكل خلية مكانية
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node-light">
+<strong>التصنيف بالشرائح الكمية</strong>
+منخفضة جدًا · منخفضة · متوسطة · مرتفعة · مرتفعة جدًا
+</div>
+
+</div>
+
+### التصنيف المكاني للأولوية
+
+<div class="methods-grid-two">
+
+<div class="methods-map-card">
+
+<img src="assets/images/maps/Riyadh_Greening_Priority_Map.png"
+alt="التوزيع المكاني لأولوية التشجير في الرياض">
+
+<h3>خريطة أولوية التشجير</h3>
+
+</div>
+
+<div class="methods-card">
+
+<h3>مستويات الأولوية النسبية</h3>
+
+<p>
+تم تقسيم درجات الأولوية إلى خمسة مستويات نسبية باستخدام
+التصنيف بالشرائح الكمية Quantile Classification.
+</p>
+
+<p style="font-size:2.5rem;font-weight:700;color:#174D38;">
+1,880
+</p>
+
+<p>
+خلية مكانية مصنفة ضمن الأولوية المرتفعة أو المرتفعة جدًا،
+وتمثل 40% من إجمالي خلايا التحليل الأصلية بحكم طريقة التصنيف.
+</p>
+
+<p>
+تعبر هذه الفئات عن الأولوية النسبية داخل منطقة الدراسة،
+ولا تمثل حدودًا علمية ثابتة لتنفيذ التدخلات الحضرية.
+</p>
+
+</div>
+
+</div>
+
+<div class="methods-note">
+
+تم تحديد الأوزان من الباحث وفقًا لأهداف الدراسة،
+ولم يتم تقديرها باستخدام نموذج تعلم آلي.
+
+يمثل المؤشر إطارًا مكانيًا شفافًا لتحديد المناطق
+التي تستحق مزيدًا من التقييم، وليس نموذجًا لتحسين
+مواقع زراعة الأشجار بصورة مباشرة.
+
+</div>
+
+:::
+
+::: {.methods-section}
+
+<div class="methods-section-number">08 / التوسع البحثي الإحصائي</div>
+
+## إطار التحليل الإحصائي والمكاني
+
+تم تنفيذ مجموعة من التحليلات الإحصائية الإضافية لدراسة
+العلاقات بين المؤشرات والاعتماد المكاني ومدى استقرار
+نتائج أولوية التشجير الأصلية.
+
+توسع هذه التحليلات المنهجية البحثية دون استبدال نتائج
+التجميع أو تصنيفات الأولوية الأصلية.
+
+<div class="methods-flow">
+
+<div class="methods-node">
+<strong>قاعدة البيانات المكانية الأصلية</strong>
+4,700 خلية · أربعة مؤشرات عمرانية وبيئية
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-branches-three">
+
+<div class="methods-branch">
+
+<div class="methods-branch-label">التحليل الاستكشافي</div>
+
+<div class="methods-node">
+01 — تحليل الارتباط
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node-light">
+02 — تقييم التجميع
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node">
+03 — الارتباط المكاني العام Moran's I
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node-light">
+04 — الارتباط المكاني المحلي LISA
+</div>
+
+</div>
+
+<div class="methods-branch">
+
+<div class="methods-branch-label">النمذجة الإحصائية</div>
+
+<div class="methods-node">
+05 — الانحدار التقليدي OLS
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node-light">
+06 — الانحدار المكاني
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node">
+07 — الانحدار الموزون جغرافيًا GWR
+</div>
+
+</div>
+
+<div class="methods-branch">
+
+<div class="methods-branch-label">تقييم استقرار النتائج</div>
+
+<div class="methods-node">
+08 — تحليل حساسية الأوزان
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node-light">
+09 — تقييم أثر المقياس المكاني MAUP
+</div>
+
+</div>
+
+</div>
+
+<div class="methods-arrow">↓</div>
+
+<div class="methods-node">
+<strong>التفسير الإحصائي المتكامل</strong>
+العلاقات المكانية · تشخيص النماذج · استقرار الأولويات
+</div>
+
+</div>
+
+<div class="methods-grid-two">
+
+<div class="methods-map-card">
+
+<img src="assets/statistical/03_global_morans_i.png"
+alt="نتائج الارتباط الذاتي المكاني العام للمؤشرات الأربعة">
+
+<h3>الاعتماد المكاني</h3>
+
+<p>Global Moran's I</p>
+
+</div>
+
+<div class="methods-map-card">
+
+<img src="assets/statistical/08_sensitivity_comparison.png"
+alt="مقارنة نتائج سيناريوهات حساسية أوزان الأولوية">
+
+<h3>استقرار الأولويات</h3>
+
+<p>تحليل حساسية الأوزان</p>
+
+</div>
+
+</div>
+
+<div class="methods-note">
+
+توفر التحليلات الإضافية نتائج استكشافية لفهم العلاقات المكانية
+وأداء النماذج الإحصائية، ولكنها لا تثبت العلاقات السببية
+أو توفر تحققًا مستقلًا من دقة التنبؤ.
+
+تتوفر المنهجيات التفصيلية والرسومات والنتائج الرقمية والتفسيرات
+في صفحة التحليل الإحصائي والمكاني.
+
+</div>
+
+<div style="text-align:center;margin:28px 0;">
+<a class="methods-link" href="statistical-analysis-ar.html">
+استعراض التحليل الإحصائي والمكاني ←
+</a>
+</div>
+
+:::
+
+::: {.methods-section}
+
+<div class="methods-section-number">09 / البرمجيات والتقنيات</div>
+
+## الأدوات المستخدمة
+
+تم تنفيذ المشروع باستخدام مجموعة من أدوات التحليل الجغرافي
+وعلوم البيانات والنمذجة الإحصائية والتعلم الآلي والخرائط
+التفاعلية وتطوير المواقع.
+
+<div class="methods-grid-two">
+
+<div class="methods-card">
 
 <h3>التحليل الجغرافي المكاني</h3>
 
 <ul>
-<li><strong>Python</strong> — اللغة الأساسية التي استخدمت لتنفيذ سير العمل الكامل للمشروع.</li>
-<li><strong>GeoPandas</strong> — لمعالجة البيانات المتجهة مثل حدود الرياض، وشبكة 500 متر، وبصمات المباني، والعمليات المكانية.</li>
-<li><strong>Rasterio</strong> — لقراءة ومعالجة بيانات الراستر مثل Landsat وNDVI وحرارة سطح الأرض وWorldPop.</li>
-<li><strong>QGIS</strong> — لفحص الطبقات المكانية، ومراجعة أنظمة الإحداثيات، واستعراض النتائج، وإجراء فحوصات الجودة على البيانات المكانية.</li>
+<li><strong>Python</strong> — لغة البرمجة الأساسية للمشروع.</li>
+<li><strong>GeoPandas</strong> — معالجة البيانات المتجهة والعمليات المكانية ودمج البيانات.</li>
+<li><strong>Rasterio</strong> — إعداد البيانات النقطية ومعالجتها.</li>
+<li><strong>Rasterstats</strong> — حساب الإحصاءات داخل خلايا التحليل.</li>
+<li><strong>QGIS</strong> — فحص الطبقات المكانية ومراجعة جودة البيانات.</li>
 </ul>
 
 </div>
 
-<div class="tool-card">
+<div class="methods-card">
 
-<h3>تحليل البيانات والتعلم الآلي</h3>
+<h3>علوم البيانات والتعلم الآلي</h3>
 
 <ul>
-<li><strong>Pandas</strong> — لتنظيف الجداول، ودمج البيانات، والإحصاءات الوصفية، وإنتاج ملفات CSV.</li>
-<li><strong>NumPy</strong> — للحسابات العددية وعمليات المصفوفات المستخدمة في التحليل.</li>
-<li><strong>Scikit-learn</strong> — لاستخدام StandardScaler وخوارزمية K-Means لتحديد الأنماط الحضرية المتكررة.</li>
+<li><strong>Pandas</strong> — إعداد البيانات الجدولية ودمجها.</li>
+<li><strong>NumPy</strong> — العمليات الحسابية والعددية.</li>
+<li><strong>Scikit-learn</strong> — توحيد المتغيرات والتجميع وتقييم النماذج.</li>
 </ul>
 
 </div>
 
-<div class="tool-card">
+<div class="methods-card">
 
-<h3>التصور والخرائط</h3>
+<h3>النمذجة الإحصائية والمكانية</h3>
 
 <ul>
-<li><strong>Matplotlib</strong> — لإنشاء الرسومات والخرائط التحليلية الثابتة داخل دفاتر المشروع.</li>
-<li><strong>Folium</strong> — لإنشاء الخرائط التفاعلية الخاصة بالحرارة، وNDVI، والمباني، والسكان، والمجموعات، والأولوية.</li>
+<li><strong>SciPy</strong> — التحليل الإحصائي ومعاملات الارتباط.</li>
+<li><strong>Statsmodels</strong> — الانحدار التقليدي والاختبارات التشخيصية.</li>
+<li><strong>libpysal</strong> — إعداد الأوزان المكانية.</li>
+<li><strong>esda</strong> — تحليل الارتباط الذاتي المكاني.</li>
+<li><strong>spreg</strong> — نماذج الانحدار المكاني.</li>
+<li><strong>mgwr</strong> — الانحدار الموزون جغرافيًا.</li>
 </ul>
 
 </div>
 
-<div class="tool-card">
+<div class="methods-card">
 
-<h3>التطوير وإدارة المشروع</h3>
+<h3>التصور والتطوير</h3>
 
 <ul>
-<li><strong>Jupyter Notebook</strong> — لتنظيم وتنفيذ خطوات التحليل الرئيسية ضمن دفاتر منفصلة.</li>
-<li><strong>Quarto</strong> — لبناء الموقع ثنائي اللغة وتحويل ملفات QMD إلى صفحات HTML.</li>
-<li><strong>GitHub / GitHub Desktop</strong> — لإدارة الإصدارات، وتنظيم المستودع، وتوثيق المشروع، ونشر الموقع باستخدام GitHub Pages.</li>
+<li><strong>Matplotlib</strong> — الخرائط والرسومات التحليلية الثابتة.</li>
+<li><strong>Folium</strong> — الخرائط التفاعلية.</li>
+<li><strong>Jupyter Notebook</strong> — تنظيم وتنفيذ التحليلات.</li>
+<li><strong>Quarto</strong> — تطوير الموقع ثنائي اللغة.</li>
+<li><strong>GitHub وGitHub Desktop</strong> — إدارة الإصدارات وتوثيق المشروع ونشر الموقع.</li>
 </ul>
 
 </div>
 
 </div>
 
+:::
 
-<div class="ar-section-title">
-القيود الرئيسية
-</div>
+::: {.methods-section}
 
-<div class="limitations">
+<div class="methods-section-number">10 / القيود البحثية</div>
 
-هذا المشروع هو أداة تحليل مكاني لتحديد مناطق تستحق مزيدًا من التقييم،
-وليس خطة تنفيذ مباشرة لزراعة الأشجار أو التدخلات الحضرية.
+## القيود الرئيسية
 
-أي قرار تنفيذي يحتاج إلى بيانات إضافية غير متوفرة في هذا التحليل،
-مثل ملكية الأراضي، وتوفر مياه الري، وشبكات المرافق،
-وعرض الشوارع، والفراغات العامة، واستخدامات الأراضي،
-وملاءمة أنواع النباتات للظروف المحلية.
+<div class="methods-grid-two">
 
-كما أن حرارة سطح الأرض المستخرجة من الأقمار الصناعية
-لا تمثل درجة حرارة الهواء مباشرة،
-وبيانات السكان والمباني هي تقديرات مكانية قد تحتوي على درجات مختلفة من عدم اليقين.
+<div class="methods-card">
 
-</div>
+<h3>حرارة سطح الأرض</h3>
+
+<p>
+تمثل LST حرارة الأسطح المستخرجة من الأقمار الصناعية،
+ولا تمثل درجة حرارة الهواء أو الراحة الحرارية للإنسان بصورة مباشرة.
+</p>
 
 </div>
+
+<div class="methods-card">
+
+<h3>التغطية الزمنية</h3>
+
+<p>
+تمثل صور Landsat يومين محددين خلال فصل الصيف،
+ولا تعبر عن الظروف الحرارية طوال العام.
+</p>
+
+</div>
+
+<div class="methods-card">
+
+<h3>الغطاء النباتي</h3>
+
+<p>
+يشير NDVI إلى وجود الغطاء النباتي،
+ولكنه لا يميز بين الأشجار والأعشاب والشجيرات وأنواع النباتات الأخرى.
+</p>
+
+</div>
+
+<div class="methods-card">
+
+<h3>السكان</h3>
+
+<p>
+توفر WorldPop تقديرات سكانية مبنية على نماذج مكانية،
+وليست نتائج تعداد مباشر لكل خلية.
+</p>
+
+</div>
+
+<div class="methods-card">
+
+<h3>بصمات المباني</h3>
+
+<p>
+لا توضح بيانات بصمات المباني ارتفاع المباني أو الإشغال
+أو مواد البناء أو استخدامات الأراضي بصورة مباشرة.
+</p>
+
+</div>
+
+<div class="methods-card">
+
+<h3>أوزان الأولوية</h3>
+
+<p>
+تم تحديد الأوزان وفقًا لأهداف الدراسة،
+ولم يتم تحسينها أو تقديرها إحصائيًا.
+</p>
+
+</div>
+
+<div class="methods-card">
+
+<h3>الاستدلال الإحصائي</h3>
+
+<p>
+تصف التحليلات علاقات إحصائية ولا تثبت علاقات سببية.
+ويجب تفسير نتائج الدلالة المحلية وأداء النماذج
+داخل العينة بحذر.
+</p>
+
+</div>
+
+<div class="methods-card">
+
+<h3>المقياس المكاني</h3>
+
+<p>
+يقيّم تحليل MAUP أثر مقاييس مكانية محددة،
+ولم يتم اختبار مواقع بداية بديلة للشبكة أو تقسيمات مكانية مختلفة.
+</p>
+
+</div>
+
+</div>
+
+<div class="methods-note">
+
+يمثل مشروع تبريد الرياض أداة للتحليل المكاني وتحديد المناطق
+التي تستحق مزيدًا من التقييم، وليس خطة تنفيذ مباشرة لزراعة الأشجار.
+
+يجب دراسة ملكية الأراضي وتوفر مياه الري وشبكات المرافق
+وعرض الشوارع والفراغات العامة واستخدامات الأراضي
+وملاءمة أنواع النباتات للظروف المحلية قبل تنفيذ التدخلات الحضرية.
+
+</div>
+
+:::
+
+::: {.methods-section}
+
+<div class="methods-section-number">11 / المراجع</div>
+
+## المراجع ومصادر البيانات
+
+### مصادر البيانات الرئيسية
+
+- [USGS — منتجات Landsat Collection 2 Level-2](https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products)
+- [WorldPop — بيانات السكان](https://hub.worldpop.org/)
+- [Microsoft — قاعدة بيانات بصمات المباني العالمية](https://github.com/microsoft/GlobalMLBuildingFootprints)
+- [European Commission JRC — قاعدة بيانات المراكز الحضرية العالمية](https://human-settlement.emergency.copernicus.eu/ghs_ucdb_2024.php)
+
+### التوثيق التقني
+
+- [GeoPandas](https://geopandas.org/)
+- [Rasterio](https://rasterio.readthedocs.io/)
+- [Scikit-learn](https://scikit-learn.org/)
+- [Statsmodels](https://www.statsmodels.org/)
+- [PySAL](https://pysal.org/)
+- [Folium](https://python-visualization.github.io/folium/)
+- [Quarto](https://quarto.org/)
+
+### المصادر الأكاديمية
+
+MUSA 5500 — علوم البيانات الجغرافية باستخدام Python.
+
+أستاذ المقرر: الدكتور Xiaojiang Li.
+
+جامعة بنسلفانيا — خريف 2026.
+
+### مستودع المشروع
+
+<div style="text-align:center;margin:25px 0;">
+
+<a class="methods-link"
+href="https://github.com/Alalajmi15/Cooling-Riyadh">
+استعراض مستودع المشروع ←
+</a>
+
+</div>
+
+:::
+
+<div class="methods-footer">
+
+<h2>تبريد الرياض</h2>
+
+<p>
+من البيانات المكانية إلى التخطيط الحضري المستنير
+</p>
+
+<p>
+الهيلم فهد العجمي<br>
+ماجستير التحليلات المكانية الحضرية<br>
+جامعة بنسلفانيا | 2026
+</p>
+
+</div>
+
+:::

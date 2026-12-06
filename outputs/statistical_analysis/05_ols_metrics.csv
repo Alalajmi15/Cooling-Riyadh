@@ -1,0 +1,11 @@
+Metric,Value
+Observations,"4,700"
+R-squared,0.2212
+Adjusted R-squared,0.2207
+RMSE (°C),1.6096
+MAE (°C),1.2162
+AIC,"17,820.22"
+Breusch-Pagan Statistic,456.0022
+Breusch-Pagan p-value,1.632e-98
+Residual Moran's I,0.7664
+Residual Moran's pseudo p-value,0.001

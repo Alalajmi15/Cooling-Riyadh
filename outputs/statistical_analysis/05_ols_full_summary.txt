@@ -1,0 +1,27 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             mean_lst_c   R-squared:                       0.221
+Model:                            OLS   Adj. R-squared:                  0.221
+Method:                 Least Squares   F-statistic:                     444.7
+Date:                Sun, 06 Dec 2026   Prob (F-statistic):          2.62e-254
+Time:                        14:22:11   Log-Likelihood:                -8906.1
+No. Observations:                4700   AIC:                         1.782e+04
+Df Residuals:                    4696   BIC:                         1.785e+04
+Df Model:                           3                                         
+Covariance Type:            nonrobust                                         
+=========================================================================================
+                            coef    std err          t      P>|t|      [0.025      0.975]
+-----------------------------------------------------------------------------------------
+const                    54.0641      0.091    594.883      0.000      53.886      54.242
+mean_ndvi               -25.4048      0.815    -31.171      0.000     -27.003     -23.807
+population               -0.4443      0.041    -10.878      0.000      -0.524      -0.364
+building_coverage_pct    -0.0146      0.003     -5.526      0.000      -0.020      -0.009
+==============================================================================
+Omnibus:                      293.784   Durbin-Watson:                   0.571
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              771.067
+Skew:                          -0.350   Prob(JB):                    3.67e-168
+Kurtosis:                       4.857   Cond. No.                         912.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.

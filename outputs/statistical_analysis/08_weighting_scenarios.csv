@@ -1,0 +1,6 @@
+Scenario,LST,NDVI,Population,Building Coverage
+Original,0.35,0.3,0.25,0.1
+Equal Weights,0.25,0.25,0.25,0.25
+Heat Focus,0.5,0.25,0.15,0.1
+Vegetation Focus,0.25,0.5,0.15,0.1
+Population Focus,0.25,0.2,0.45,0.1

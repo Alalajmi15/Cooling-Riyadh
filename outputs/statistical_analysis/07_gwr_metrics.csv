@@ -1,0 +1,11 @@
+Metric,Value
+Observations,"4,700"
+Adaptive Bandwidth,49 neighbors
+R-squared,0.8916
+Adjusted R-squared,0.8682
+AIC,"10,217.34"
+AICc,"10,579.99"
+RMSE (°C),0.6005
+MAE (°C),0.4349
+Residual Moran's I,0.0949
+Residual Moran's pseudo p-value,0.001
